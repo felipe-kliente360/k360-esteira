@@ -6,10 +6,25 @@ on:
       - staging
 
 jobs:
+  check-secrets:
+    name: Check Secrets
+    runs-on: ubuntu-latest
+    outputs:
+      has-secret: ${{ steps.check.outputs.has-secret }}
+    steps:
+      - id: check
+        run: |
+          if [ -n "${{ secrets.SF_AUTH_URL_STAGING }}" ]; then
+            echo "has-secret=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has-secret=false" >> "$GITHUB_OUTPUT"
+          fi
+
   deploy:
     name: Deploy to Sandbox
+    needs: check-secrets
+    if: needs.check-secrets.outputs.has-secret == 'true'
     runs-on: ubuntu-latest
-    if: ${{ secrets.SF_AUTH_URL_STAGING != '' }}
 
     steps:
       - name: Checkout código

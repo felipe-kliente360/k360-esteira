@@ -8,10 +8,25 @@ on:
       - main
 
 jobs:
+  check-secrets:
+    name: Check Secrets
+    runs-on: ubuntu-latest
+    outputs:
+      has-secret: ${{ steps.check.outputs.has-secret }}
+    steps:
+      - id: check
+        run: |
+          if [ -n "${{ secrets.SF_AUTH_URL_DEV }}" ]; then
+            echo "has-secret=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has-secret=false" >> "$GITHUB_OUTPUT"
+          fi
+
   validate:
     name: Validate Deploy + Run Tests
+    needs: check-secrets
+    if: needs.check-secrets.outputs.has-secret == 'true'
     runs-on: ubuntu-latest
-    if: ${{ secrets.SF_AUTH_URL_DEV != '' }}
 
     steps:
       - name: Checkout código
