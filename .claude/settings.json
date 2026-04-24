@@ -3,7 +3,9 @@
     "allow": [
       "Bash(cd *)",
       "Bash(git *)",
-      "Bash(cd * && git *)"
+      "Bash(cd * && git *)",
+      "Bash(cd * && git * && git *)",
+      "Bash(cd * && git * && git * && git *)"
     ]
   }
 }
