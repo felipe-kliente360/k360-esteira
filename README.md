@@ -41,23 +41,27 @@ Java 21 é necessário para o Apex Language Server na IDE — ativa autocomplete
 
 ## Como usar este template
 
-### Opção 1 — GitHub Template (recomendado)
-1. Clique em **"Use this template"** no GitHub
-2. Nomeie o novo repositório
-3. Clone localmente e abra na IDE
-
-### Opção 2 — Clone direto
+### Opção 1 — GitHub CLI (recomendado)
 ```bash
-git clone https://github.com/sua-empresa/sf-project-template.git meu-projeto
-cd meu-projeto
+gh repo create Kliente-360/NOME-DO-PROJETO \
+  --template Kliente-360/sf-project-template \
+  --private \
+  --clone
 
-# Inicia como projeto novo (remove histórico do template)
-rm -rf .git
-git init && git branch -M main
-git add . && git commit -m "chore: initial project from template"
+cd NOME-DO-PROJETO
 ```
 
-> Após clonar, edite os placeholders antes do primeiro setup:
+### Opção 2 — GitHub Web
+1. Acesse o repositório no GitHub
+2. Clique em **"Use this template"** → **"Create a new repository"**
+3. Nomeie o novo repositório e crie
+4. Clone localmente:
+```bash
+gh repo clone Kliente-360/NOME-DO-PROJETO
+cd NOME-DO-PROJETO
+```
+
+> Após criar, edite os placeholders antes do primeiro setup:
 > - `CLAUDE.md` — emails das orgs e objetos principais
 > - `sfdx-project.json` — troque `NOME-DO-PROJETO` pelo nome real do projeto
 
@@ -196,8 +200,8 @@ em paralelo e quais são as regras do projeto.
 | `CLAUDE.md` | Claude Code no terminal | Trabalho autônomo, deploy, sf CLI, múltiplos arquivos |
 | `AGENTS.md` | Agentes do Antigravity | Edições inline, Manager View, tarefas paralelas |
 
-Ambos ficam no `.gitignore` — não sobem para o GitHub por padrão,
-pois podem conter aliases e configurações específicas do ambiente.
+Ambos são versionados no template e clonados junto com o projeto.
+Edite os placeholders (emails das orgs, nome do projeto) após criar o repositório.
 
 ---
 

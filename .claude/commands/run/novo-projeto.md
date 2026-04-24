@@ -1,7 +1,7 @@
 # Novo Projeto — Criar Projeto Salesforce do Zero
 
-Cria um novo projeto Salesforce completo com toda a estrutura padrão,
-arquivos de configuração, CI/CD e comandos prontos para usar.
+Cria um novo projeto Salesforce a partir do template oficial,
+com toda a estrutura, CI/CD e comandos prontos para usar.
 
 Uso: /project:run/novo-projeto NOME-DO-PROJETO
 
@@ -10,25 +10,26 @@ Uso: /project:run/novo-projeto NOME-DO-PROJETO
 1. Verifica o nome do projeto recebido em $ARGUMENTS.
    Se não foi informado, pergunta: "Qual o nome do novo projeto?"
 
-2. Verifica se o script de setup existe:
-```bash
-ls ~/sf-templates/setup-salesforce-project.sh
-```
-
-3. Pergunta as configurações do projeto:
+2. Pergunta as configurações do projeto:
    - Email da org de dev
    - Email do sandbox de staging
    - Email da org de produção
    - Repositório GitHub: público ou privado?
 
-4. Executa o script de setup:
+3. Cria o repositório a partir do template:
 ```bash
-cd ~/projetos
-bash ~/sf-templates/setup-salesforce-project.sh $ARGUMENTS
+gh repo create Kliente-360/$ARGUMENTS \
+  --template Kliente-360/sf-project-template \
+  --private \
+  --clone
+
 cd $ARGUMENTS
 ```
 
-5. Personaliza o CLAUDE.md e AGENTS.md com os dados informados.
+4. Atualiza `sfdx-project.json` — troca `NOME-DO-PROJETO` pelo nome real.
+
+5. Personaliza o `CLAUDE.md` e `AGENTS.md` com os dados informados
+   (emails das orgs, objetos principais).
 
 6. Abre o projeto no Antigravity:
 ```bash
@@ -37,23 +38,34 @@ antigravity .
 
 7. Executa a sequência de setup:
 ```
-/project:setup/github
 /project:setup/salesforce
 /project:setup/secrets
 /project:setup/mcp
 /project:setup/retrieve-org
 ```
 
-8. Exibe checklist final:
-   - ✅ Estrutura de pastas
-   - ✅ CLAUDE.md + AGENTS.md
+8. Cria as branches develop e staging:
+```bash
+git checkout -b develop
+git push origin develop
+
+git checkout -b staging
+git push origin staging
+
+git checkout main
+```
+
+9. Exibe checklist final:
+   - ✅ Estrutura de pastas (do template)
+   - ✅ CLAUDE.md + AGENTS.md (personalizados)
    - ✅ .gitignore e .forceignore
    - ✅ Workflows CI/CD
-   - ✅ Comandos Claude
+   - ✅ Comandos Claude (44 skills)
    - ✅ Repositório GitHub
+   - ✅ Branches develop/staging
    - ✅ Orgs autenticadas
    - ✅ Secrets configurados
    - ✅ MCP ativo
    - ✅ Retrieve da org
 
-9. Próximo passo: /project:day/inicio
+10. Próximo passo: /project:day/inicio
