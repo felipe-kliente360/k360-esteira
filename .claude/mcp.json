@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "salesforce-dev": {
+      "command": "sf",
+      "args": ["mcp", "start"],
+      "env": {
+        "SF_TARGET_ORG": "dev-org"
+      }
+    }
+  }
+}

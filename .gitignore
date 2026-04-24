@@ -3,9 +3,6 @@
 *.meta.xml~
 auth.txt
 *.authurl
-CLAUDE.md
-AGENTS.md
-.claude/
 .antigravity/
 node_modules/
 npm-debug.log*
