@@ -9,6 +9,7 @@ jobs:
   deploy:
     name: Deploy to Sandbox
     runs-on: ubuntu-latest
+    if: ${{ secrets.SF_AUTH_URL_STAGING != '' }}
 
     steps:
       - name: Checkout código

@@ -11,6 +11,7 @@ jobs:
   validate:
     name: Validate Deploy + Run Tests
     runs-on: ubuntu-latest
+    if: ${{ secrets.SF_AUTH_URL_DEV != '' }}
 
     steps:
       - name: Checkout código
