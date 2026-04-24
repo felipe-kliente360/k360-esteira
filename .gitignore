@@ -1,0 +1,17 @@
+.sfdx/
+.localdevserver/
+*.meta.xml~
+auth.txt
+*.authurl
+CLAUDE.md
+AGENTS.md
+.claude/
+.antigravity/
+node_modules/
+npm-debug.log*
+.DS_Store
+logs/
+*.log
+.env
+.env.local
+coverage/

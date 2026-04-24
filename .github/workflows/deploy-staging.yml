@@ -1,0 +1,43 @@
+name: Deploy to Staging
+
+on:
+  push:
+    branches:
+      - staging
+
+jobs:
+  deploy:
+    name: Deploy to Sandbox
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Instalar Salesforce CLI
+        run: npm install -g @salesforce/cli@latest
+
+      - name: Autenticar no Sandbox
+        run: |
+          echo "${{ secrets.SF_AUTH_URL_STAGING }}" > auth.txt
+          sf org login sfdx-url \
+            --sfdx-url-file auth.txt \
+            --alias staging-org
+          rm auth.txt
+
+      - name: Deploy com Testes
+        run: |
+          sf project deploy start \
+            --source-dir force-app \
+            --target-org staging-org \
+            --test-level RunLocalTests \
+            --verbose
+
+      - name: Exibir resultado
+        if: always()
+        run: sf org display --target-org staging-org

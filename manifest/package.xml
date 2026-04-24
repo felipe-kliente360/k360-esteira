@@ -1,0 +1,357 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+
+    <!-- ═══════════════════════════════════════════════════
+         APEX
+    ═══════════════════════════════════════════════════ -->
+    <types>
+        <members>*</members>
+        <name>ApexClass</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>ApexTrigger</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>ApexComponent</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>ApexPage</name>
+    </types>
+
+    <!-- ═══════════════════════════════════════════════════
+         LIGHTNING WEB COMPONENTS & AURA
+    ═══════════════════════════════════════════════════ -->
+    <types>
+        <members>*</members>
+        <name>LightningComponentBundle</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>AuraDefinitionBundle</name>
+    </types>
+
+    <!-- ═══════════════════════════════════════════════════
+         OBJECTS, FIELDS & RELATED
+    ═══════════════════════════════════════════════════ -->
+    <types>
+        <members>*</members>
+        <name>CustomObject</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>CustomField</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>CustomTab</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>CompactLayout</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>RecordType</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>ValidationRule</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>WebLink</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>FieldSet</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>Index</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>BusinessProcess</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>ListView</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>SharingReason</name>
+    </types>
+
+    <!-- ═══════════════════════════════════════════════════
+         AUTOMATION
+    ═══════════════════════════════════════════════════ -->
+    <types>
+        <members>*</members>
+        <name>Flow</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>FlowDefinition</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>WorkflowRule</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>WorkflowAlert</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>WorkflowFieldUpdate</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>WorkflowOutboundMessage</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>WorkflowTask</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>ProcessFlowMigration</name>
+    </types>
+
+    <!-- ═══════════════════════════════════════════════════
+         SECURITY & ACCESS
+    ═══════════════════════════════════════════════════ -->
+    <types>
+        <members>*</members>
+        <name>Profile</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>PermissionSet</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>PermissionSetGroup</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>MutingPermissionSet</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>Role</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>Group</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>SharingRules</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>SharingCriteriaRule</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>SharingOwnerRule</name>
+    </types>
+
+    <!-- ═══════════════════════════════════════════════════
+         LAYOUTS & UI
+    ═══════════════════════════════════════════════════ -->
+    <types>
+        <members>*</members>
+        <name>Layout</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>FlexiPage</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>HomePageLayout</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>HomePageComponent</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>AppMenu</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>CustomApplication</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>CustomNotificationType</name>
+    </types>
+
+    <!-- ═══════════════════════════════════════════════════
+         CONFIGURATION & METADATA
+    ═══════════════════════════════════════════════════ -->
+    <types>
+        <members>*</members>
+        <name>CustomLabel</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>CustomSetting</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>CustomMetadata</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>NamedCredential</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>ExternalCredential</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>ConnectedApp</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>RemoteSiteSetting</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>CspTrustedSite</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>Certificate</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>Queue</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>QueueRoutingConfig</name>
+    </types>
+
+    <!-- ═══════════════════════════════════════════════════
+         EMAIL & COMMUNICATION
+    ═══════════════════════════════════════════════════ -->
+    <types>
+        <members>*</members>
+        <name>EmailTemplate</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>EmailServicesFunction</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>CommunityTemplateDefinition</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>NotificationTypeConfig</name>
+    </types>
+
+    <!-- ═══════════════════════════════════════════════════
+         REPORTS & DASHBOARDS
+    ═══════════════════════════════════════════════════ -->
+    <types>
+        <members>*</members>
+        <name>Report</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>Dashboard</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>ReportType</name>
+    </types>
+
+    <!-- ═══════════════════════════════════════════════════
+         PLATFORM EVENTS & INTEGRATION
+    ═══════════════════════════════════════════════════ -->
+    <types>
+        <members>*</members>
+        <name>PlatformEventChannel</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>PlatformEventChannelMember</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>EventDelivery</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>EventSubscription</name>
+    </types>
+
+    <!-- ═══════════════════════════════════════════════════
+         STATIC RESOURCES & DOCUMENTS
+    ═══════════════════════════════════════════════════ -->
+    <types>
+        <members>*</members>
+        <name>StaticResource</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>Document</name>
+    </types>
+
+    <!-- ═══════════════════════════════════════════════════
+         ORG-WIDE SETTINGS (single instance types)
+    ═══════════════════════════════════════════════════ -->
+    <types>
+        <members>OrganizationSettings</members>
+        <name>Settings</name>
+    </types>
+    <types>
+        <members>SecuritySettings</members>
+        <name>Settings</name>
+    </types>
+    <types>
+        <members>OrgPreferenceSettings</members>
+        <name>Settings</name>
+    </types>
+    <types>
+        <members>ActivitiesSettings</members>
+        <name>Settings</name>
+    </types>
+    <types>
+        <members>CaseSettings</members>
+        <name>Settings</name>
+    </types>
+    <types>
+        <members>OpportunitySettings</members>
+        <name>Settings</name>
+    </types>
+    <types>
+        <members>LeadConvertSettings</members>
+        <name>Settings</name>
+    </types>
+    <types>
+        <members>AccountSettings</members>
+        <name>Settings</name>
+    </types>
+    <types>
+        <members>ChatterSettings</members>
+        <name>Settings</name>
+    </types>
+    <types>
+        <members>LanguageSettings</members>
+        <name>Settings</name>
+    </types>
+
+    <version>62.0</version>
+</Package>

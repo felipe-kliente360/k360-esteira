@@ -1,0 +1,15 @@
+CLAUDE.md
+AGENTS.md
+.claude/
+.antigravity/
+.git/
+.github/
+.gitignore
+node_modules/
+*.log
+*.tmp
+auth.txt
+.DS_Store
+.vscode/
+.sfdx/
+.localdevserver/

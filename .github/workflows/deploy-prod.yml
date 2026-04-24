@@ -1,0 +1,44 @@
+name: Deploy to Production
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    name: Deploy to Production
+    runs-on: ubuntu-latest
+    environment: production
+
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Instalar Salesforce CLI
+        run: npm install -g @salesforce/cli@latest
+
+      - name: Autenticar em Produção
+        run: |
+          echo "${{ secrets.SF_AUTH_URL_PROD }}" > auth.txt
+          sf org login sfdx-url \
+            --sfdx-url-file auth.txt \
+            --alias prod-org
+          rm auth.txt
+
+      - name: Deploy com Testes
+        run: |
+          sf project deploy start \
+            --source-dir force-app \
+            --target-org prod-org \
+            --test-level RunLocalTests \
+            --verbose
+
+      - name: Exibir resultado
+        if: always()
+        run: sf org display --target-org prod-org
