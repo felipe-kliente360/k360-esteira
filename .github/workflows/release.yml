@@ -1,0 +1,105 @@
+name: Release
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+      - '.github/ISSUE_TEMPLATE/**'
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Tag + Release Notes
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Detecta proxima versao
+        id: bump
+        run: |
+          set -euo pipefail
+          LAST=$(git tag --list 'v*' --sort=-v:refname | head -n1)
+          LAST="${LAST:-v0.0.0}"
+          echo "Ultima tag: $LAST"
+
+          # Determina bump baseado em commits desde a ultima tag
+          if [ "$LAST" = "v0.0.0" ]; then
+            COMMITS=$(git log --pretty=format:%s)
+          else
+            COMMITS=$(git log "${LAST}..HEAD" --pretty=format:%s)
+          fi
+
+          if echo "$COMMITS" | grep -qE '^(feat!|fix!|refactor!|.*BREAKING CHANGE)'; then
+            BUMP=major
+          elif echo "$COMMITS" | grep -qE '^feat(\(.+\))?:'; then
+            BUMP=minor
+          elif echo "$COMMITS" | grep -qE '^(fix|perf|refactor)(\(.+\))?:'; then
+            BUMP=patch
+          else
+            echo "Nada para release (so chore/docs/test)."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          VERSION=${LAST#v}
+          IFS='.' read -r MAJ MIN PAT <<< "$VERSION"
+          case "$BUMP" in
+            major) MAJ=$((MAJ+1)); MIN=0; PAT=0 ;;
+            minor) MIN=$((MIN+1)); PAT=0 ;;
+            patch) PAT=$((PAT+1)) ;;
+          esac
+
+          NEW="v${MAJ}.${MIN}.${PAT}"
+          echo "Nova versao: $NEW (bump: $BUMP)"
+          echo "version=$NEW" >> "$GITHUB_OUTPUT"
+          echo "previous=$LAST" >> "$GITHUB_OUTPUT"
+          echo "skip=false" >> "$GITHUB_OUTPUT"
+
+      - name: Gera release notes
+        if: steps.bump.outputs.skip == 'false'
+        id: notes
+        run: |
+          set -euo pipefail
+          PREV="${{ steps.bump.outputs.previous }}"
+          {
+            echo "## Mudancas desde ${PREV}"
+            echo
+            echo "### Features"
+            git log "${PREV}..HEAD" --pretty=format:'- %s (%h)' --grep='^feat' || echo "- (nenhuma)"
+            echo
+            echo "### Fixes"
+            git log "${PREV}..HEAD" --pretty=format:'- %s (%h)' --grep='^fix' || echo "- (nenhuma)"
+            echo
+            echo "### Refactors / Performance"
+            git log "${PREV}..HEAD" --pretty=format:'- %s (%h)' --grep='^\(refactor\|perf\)' || echo "- (nenhuma)"
+            echo
+            echo "### Outras"
+            git log "${PREV}..HEAD" --pretty=format:'- %s (%h)' --grep='^\(chore\|docs\|test\|build\|ci\)' || echo "- (nenhuma)"
+          } > /tmp/notes.md
+
+      - name: Cria tag e release
+        if: steps.bump.outputs.skip == 'false'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          VERSION="${{ steps.bump.outputs.version }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git tag -a "$VERSION" -m "$VERSION"
+          git push origin "$VERSION"
+          gh release create "$VERSION" \
+            --title "$VERSION" \
+            --notes-file /tmp/notes.md \
+            --target main

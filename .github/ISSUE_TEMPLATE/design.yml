@@ -1,0 +1,56 @@
+name: 🎨 Design / Arquitetura
+description: Solicitar design pre-coding (LWC mockup, data model, Flow, REST integration, permissions)
+labels: ["design", "needs-review"]
+body:
+  - type: dropdown
+    id: skill
+    attributes:
+      label: Tipo de design
+      description: Skill correspondente que sera usada
+      options:
+        - LWC mockup (design-lwc)
+        - Data model / ERD (design-data-model)
+        - Flow / Automacao (design-flow)
+        - Permission Sets / Perfis (design-permissions)
+        - Integracao REST (design-rest-integration)
+    validations:
+      required: true
+
+  - type: textarea
+    id: contexto
+    attributes:
+      label: Contexto de negocio
+      description: Que processo, fluxo ou problema esse design suporta?
+    validations:
+      required: true
+
+  - type: textarea
+    id: requisitos
+    attributes:
+      label: Requisitos conhecidos
+      description: O que ja se sabe (objetos envolvidos, papeis, volumes, integracoes)
+    validations:
+      required: true
+
+  - type: textarea
+    id: aberto
+    attributes:
+      label: Perguntas em aberto
+      description: O que ainda nao foi decidido?
+
+  - type: input
+    id: stakeholders
+    attributes:
+      label: Stakeholders / Aprovadores
+      placeholder: PO, arquiteto, security lead
+
+  - type: checkboxes
+    id: artefatos
+    attributes:
+      label: Artefatos esperados
+      options:
+        - label: Especificacao tecnica para aprovacao
+        - label: Diagrama / mockup visual
+        - label: Decisoes documentadas com alternativas descartadas
+        - label: Checklist de limites Salesforce
+        - label: Plano de testes derivado

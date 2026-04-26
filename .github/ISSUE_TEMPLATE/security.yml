@@ -1,0 +1,59 @@
+name: 🔒 Security / LGPD
+description: Reportar achado de seguranca ou compliance (privado quando necessario)
+labels: ["security", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > ⚠️ **Vulnerabilidades exploraveis nao devem ser abertas em issue publica.**
+        > Para 0-day ou exposicao de dados, contatar `security@kliente360.com.br` direto.
+
+  - type: dropdown
+    id: camada
+    attributes:
+      label: Camada afetada
+      options:
+        - Camada 1+2 — CRUD/FLS (Profiles, Permission Sets)
+        - Camada 3 — Sharing (OWD, Sharing Rules)
+        - Camada 4 — Apex (USER_MODE, SOQL Injection, Sharing keyword)
+        - LGPD — dados pessoais
+        - Auth (SSO, OAuth, Named Credentials)
+        - Outro
+    validations:
+      required: true
+
+  - type: dropdown
+    id: severidade
+    attributes:
+      label: Severidade
+      options:
+        - Critica (exposicao ativa)
+        - Alta (vulnerabilidade explorável)
+        - Media (configuracao incorreta)
+        - Baixa (boa pratica nao seguida)
+    validations:
+      required: true
+
+  - type: textarea
+    id: descricao
+    attributes:
+      label: Descricao do achado
+      description: O que foi observado? Evidencia?
+    validations:
+      required: true
+
+  - type: textarea
+    id: impacto
+    attributes:
+      label: Impacto potencial
+      description: Quem pode ser afetado? Que dados podem vazar?
+    validations:
+      required: true
+
+  - type: textarea
+    id: remediacao
+    attributes:
+      label: Remediacao sugerida
+      placeholder: |
+        Ex: adicionar WITH USER_MODE em ContratoController.getContratos()
+            mover OWD de Contrato__c para Private + Sharing Rule por regiao

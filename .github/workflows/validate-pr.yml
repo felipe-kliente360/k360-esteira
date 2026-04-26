@@ -24,6 +24,10 @@ jobs:
       - name: MCP target guard
         run: node scripts/check-mcp-target.mjs
 
+      - name: Testes dos scripts mjs
+        if: hashFiles('scripts/__tests__/*.test.mjs') != ''
+        run: node --test scripts/__tests__/*.test.mjs
+
       - name: Bloqueia auth.txt commitado
         run: |
           if find . -name 'auth.txt' -not -path './node_modules/*' | grep -q .; then

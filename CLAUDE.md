@@ -82,6 +82,38 @@ node scripts/generate-command-catalog.mjs
 
 ---
 
+## Skills Auto-Invocaveis
+
+Alem dos commands explicitos, o template inclui **13 skills** em `.claude/skills/<nome>/SKILL.md`.
+Skills sao invocadas **automaticamente** pelo Claude quando o contexto da conversa
+casa com a `description` do frontmatter — usuario nao precisa lembrar de slash command.
+
+Skills disponiveis:
+
+| Skill | Trigger automatico quando |
+|-------|---------------------------|
+| `review-apex` | Edicao/revisao de `.cls` ou `.trigger`, pre-PR Apex |
+| `review-lwc` | Edicao em `force-app/main/default/lwc/**`, pre-PR LWC |
+| `review-security` | Mencao a "seguranca", "FLS", "OWD", "LGPD", edicao Profile/PS |
+| `test-plan` | "Quais cenarios testar?", antes de gerar test class |
+| `test-generate` | "Cria teste para X", Apex novo sem `*Test.cls` |
+| `test-data-factory` | TestDataFactory ausente, mencao a fabrica de dados |
+| `design-lwc` | "Novo componente", "design da tela", mockup pre-coding |
+| `design-data-model` | "Criar objeto", "novo schema", modelagem ERD |
+| `design-flow` | "Criar Flow", "automacao", "Process Builder" |
+| `design-permissions` | "Permission set", "perfis", arquitetura de acessos |
+| `design-rest-integration` | "Integrar API", "Swagger", "Postman", callout REST |
+| `analyze-impact` | "Vai quebrar?", "se eu mudar X", refactor de existente |
+| `doc-tecnica` | "Documentar essa classe", handoff para outro time |
+
+Skills e commands **coexistem**: usuario pode invocar `/project:review/apex` explicitamente
+ou simplesmente pedir "revisa essa classe" e a skill `review-apex` e disparada.
+
+Workflows criticos (deploy, setup, day, git, run, mcp) seguem como **commands explicitos**
+para garantir invocacao deliberada.
+
+---
+
 ## Communication Style
 
 Caveman mode ativo em toda resposta. Regra completa em

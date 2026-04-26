@@ -1,0 +1,66 @@
+# Branch Protection — declarativo
+#
+# Este arquivo documenta as regras de protecao de branch que devem estar
+# configuradas no GitHub. Aplique com:
+#
+#   /project:setup/branch-protection
+#
+# Ou manualmente via gh CLI:
+#
+#   gh api -X PUT "repos/:owner/:repo/branches/main/protection" \
+#     --input <(cat .github/branch-protection.yml | yq -o json)
+#
+# Versionar aqui garante: (1) auditavel via git, (2) reproduzivel em forks,
+# (3) revisao em PR antes de aplicar mudancas.
+
+main:
+  required_pull_request_reviews:
+    required_approving_review_count: 2
+    dismiss_stale_reviews: true
+    require_code_owner_reviews: true
+    require_last_push_approval: true
+  required_status_checks:
+    strict: true
+    contexts:
+      - "Project Guards"
+      - "Lint + Format Check"
+      - "Validate Deploy + Run Tests"
+  enforce_admins: true
+  restrictions: null
+  required_linear_history: true
+  allow_force_pushes: false
+  allow_deletions: false
+  required_conversation_resolution: true
+  lock_branch: false
+  block_creations: false
+
+staging:
+  required_pull_request_reviews:
+    required_approving_review_count: 1
+    dismiss_stale_reviews: true
+    require_code_owner_reviews: true
+  required_status_checks:
+    strict: true
+    contexts:
+      - "Project Guards"
+      - "Lint + Format Check"
+      - "Validate Deploy + Run Tests"
+  enforce_admins: false
+  restrictions: null
+  required_linear_history: true
+  allow_force_pushes: false
+  allow_deletions: false
+  required_conversation_resolution: true
+
+develop:
+  required_pull_request_reviews:
+    required_approving_review_count: 1
+    dismiss_stale_reviews: false
+  required_status_checks:
+    strict: false
+    contexts:
+      - "Project Guards"
+      - "Lint + Format Check"
+  enforce_admins: false
+  allow_force_pushes: false
+  allow_deletions: false

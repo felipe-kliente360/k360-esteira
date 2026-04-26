@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 📚 Documentacao do projeto
+    url: https://github.com/Kliente-360/sf-project-template/blob/main/README.md
+    about: Antes de abrir issue, consulte README, CLAUDE.md e docs/tecnica/
+  - name: 💬 Discussoes
+    url: https://github.com/Kliente-360/sf-project-template/discussions
+    about: Para perguntas abertas, RFCs e tomadas de decisao em grupo
+  - name: 🔐 Reportar vulnerabilidade privada
+    url: mailto:security@kliente360.com.br
+    about: Nao abra issue publica para 0-day ou exposicao de dados

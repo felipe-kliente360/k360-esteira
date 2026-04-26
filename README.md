@@ -16,7 +16,8 @@ referências de design SLDS e configuração de CI/CD para deploy automatizado.
 6. [CLAUDE.md e AGENTS.md — memória do projeto](#claudemd-e-agentsmd--memória-do-projeto)
 7. [Comandos Claude — como funcionam](#comandos-claude--como-funcionam)
 8. [Skills de Design — design/](#skills-de-design--design)
-9. [MCP — acesso à org em tempo real](#mcp--acesso-à-org-em-tempo-real)
+9. [Skills auto-invocáveis — `.claude/skills/`](#skills-auto-invocáveis--claudeskills)
+10. [MCP — acesso à org em tempo real](#mcp--acesso-à-org-em-tempo-real)
 10. [O manifest e o retrieve](#o-manifest-e-o-retrieve)
 11. [IDE + Claude Code vs Navegador Salesforce](#ide--claude-code-vs-navegador-salesforce)
 12. [Referência completa de comandos](#referência-completa-de-comandos)
@@ -142,7 +143,8 @@ meu-projeto/
 │   │   ├── test/                ← skills de testes
 │   │   ├── doc/                 ← skills de documentação
 │   │   └── analyze/             ← análise de impacto e diagnóstico
-│   ├── references/              ← base de conhecimento das skills
+│   ├── skills/                  ← 13 skills auto-invocáveis (review, test, design, analyze, doc)
+│   ├── references/              ← base de conhecimento de skills + commands
 │   │   ├── apex-best-practices.md
 │   │   ├── data-model-best-practices.md
 │   │   ├── flow-best-practices.md
@@ -152,20 +154,27 @@ meu-projeto/
 │   │   ├── security-best-practices.md
 │   │   ├── slds-components-catalog.md
 │   │   ├── slds-tokens-quickref.md
+│   │   ├── authoring-commands.md   ← guia: criar novo command
+│   │   ├── authoring-skills.md     ← guia: criar nova skill
+│   │   ├── permissions-model.md    ← precedência settings.json vs allowed-tools
+│   │   ├── multi-org-mcp.md        ← adicionar segundo MCP server (sandbox/scratch)
 │   │   └── communication-style.md  ← compartilhado entre CLAUDE.md e AGENTS.md
 │   ├── mcp.json                 ← configuração MCP (Salesforce DX)
-│   └── settings.json            ← permissions e config do Claude Code
+│   └── settings.json            ← permissions, hooks (SessionStart) do Claude Code
 ├── .github/
 │   ├── workflows/
-│   │   ├── validate-pr.yml      ← CI: lint + valida PR (target-aware)
+│   │   ├── validate-pr.yml      ← CI: guards + lint + valida PR (target-aware)
 │   │   ├── deploy-staging.yml   ← CD: deploy automático no sandbox
-│   │   └── deploy-prod.yml      ← CD: deploy em produção (aprovação manual)
+│   │   ├── deploy-prod.yml      ← CD: deploy em produção (aprovação manual)
+│   │   └── release.yml          ← cria tag + release notes (semver via Conventional)
+│   ├── ISSUE_TEMPLATE/          ← bug, feature, design, security
 │   ├── pull_request_template.md ← checklist obrigatório do PR
-│   ├── CODEOWNERS               ← reviewers automáticos
+│   ├── CODEOWNERS               ← reviewers automáticos por área
+│   ├── branch-protection.yml    ← regras de proteção declarativas (versionadas)
 │   └── dependabot.yml           ← updates automáticos
 ├── force-app/main/default/
 │   ├── lwc/                     ← Lightning Web Components
-│   ├── classes/                 ← Apex Classes e Testes
+│   ├── classes/                 ← Apex Classes e Testes (inclui TestDataFactory seed)
 │   ├── triggers/                ← Apex Triggers
 │   ├── objects/                 ← Custom Objects e Fields
 │   ├── flows/                   ← Flows e automações
@@ -175,8 +184,15 @@ meu-projeto/
 │   └── package.xml              ← tipos de metadado para retrieve/deploy
 ├── scripts/
 │   ├── apex/                    ← scripts Apex anônimos
+│   ├── __tests__/               ← testes node:test dos scripts mjs
+│   ├── check-mcp-target.mjs     ← guard MCP (pre-commit + pre-push + CI)
 │   └── generate-command-catalog.mjs ← gera tabelas do README a partir de frontmatter
-├── docs/                        ← documentação do projeto (no .gitignore parcial)
+├── .husky/
+│   ├── pre-commit               ← MCP guard + lint-staged (Husky 9 syntax)
+│   └── pre-push                 ← MCP guard + auth files check + script tests
+├── docs/
+│   ├── releases/                ← release notes técnicas + executivas (skill doc:release-notes)
+│   └── tecnica/                 ← documentação técnica de componentes (skill doc-tecnica)
 ├── CLAUDE.md                    ← instruções para Claude Code (editar!)
 ├── AGENTS.md                    ← regras para agentes Antigravity (editar!)
 ├── sfdx-project.json
@@ -272,6 +288,46 @@ e só então avança para implementação ou geração de código.
 
 Todas as skills de design consultam os arquivos em `.claude/references/` como base de conhecimento.
 Esses arquivos ficam no `.forceignore` — nunca são deployados para a org.
+
+---
+
+## Skills auto-invocáveis — `.claude/skills/`
+
+Além dos commands (invocação explícita via `/`), o template inclui **13 skills**
+em `.claude/skills/<nome>/SKILL.md` que o Claude **invoca automaticamente** quando
+o contexto da conversa casa com a `description` do frontmatter.
+
+**Diferença chave:**
+- **Commands** (`.claude/commands/`) — usuário digita `/project:review/apex` explicitamente.
+  Ideais para workflows determinísticos, alto risco (deploy), orquestradores.
+- **Skills** (`.claude/skills/`) — Claude detecta o contexto e aplica a capacidade
+  sem o usuário precisar lembrar do slash. Ideais para review, design, test, análise.
+
+Os dois caminhos **coexistem** — para todo skill auto-invocável, o command equivalente
+permanece disponível para invocação explícita.
+
+| Skill | Auto-invocada quando | Command equivalente |
+|---|---|---|
+| `review-apex` | Edição/revisão de `.cls`/`.trigger`, pré-PR Apex | `/project:review/apex` |
+| `review-lwc` | Edição em `force-app/main/default/lwc/**`, pré-PR LWC | `/project:review/lwc` |
+| `review-security` | Menção a "segurança", "FLS", "OWD", "LGPD", edição Profile/PS | `/project:review/security` |
+| `test-plan` | "Quais cenários testar?", antes de gerar test class | `/project:test/plan` |
+| `test-generate` | "Cria teste para X", Apex novo sem `*Test.cls` | `/project:test/generate` |
+| `test-data-factory` | TestDataFactory ausente, menção a fábrica de dados | `/project:test/data-factory` |
+| `design-lwc` | "Novo componente", "design da tela", mockup pré-coding | `/project:design/lwc` |
+| `design-data-model` | "Criar objeto", "novo schema", modelagem ERD | `/project:design/data-model` |
+| `design-flow` | "Criar Flow", "automação", "Process Builder" | `/project:design/flow` |
+| `design-permissions` | "Permission set", "perfis", arquitetura de acessos | `/project:design/permissions` |
+| `design-rest-integration` | "Integrar API", "Swagger", "Postman", callout REST | `/project:design/rest-integration` |
+| `analyze-impact` | "Vai quebrar?", "se eu mudar X", refactor de existente | `/project:analyze/impact` |
+| `doc-tecnica` | "Documentar essa classe", handoff para outro time | `/project:doc/tecnica` |
+
+Workflows críticos (deploy, setup, day, git, run, mcp) **não têm skills equivalentes** —
+seguem só como commands para garantir invocação deliberada.
+
+Skills carregam apenas o preâmbulo (description) no contexto até serem ativadas
+(progressive disclosure). Adicionar/editar uma skill: criar/editar `.claude/skills/<nome>/SKILL.md`
+com frontmatter `name`, `description` (trigger preciso), `allowed-tools`.
 
 ---
 

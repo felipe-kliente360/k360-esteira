@@ -1,0 +1,18 @@
+# Husky 9 — pre-push: ultima trincheira antes de mandar para o remoto.
+# Roda checks que devem rodar mesmo se commit foi feito com --no-verify.
+
+# 1. MCP target — proibe push se mcp.json apontar para staging/prod.
+node scripts/check-mcp-target.mjs || exit 1
+
+# 2. Bloqueia push de auth files comitados.
+if git ls-files | grep -E '(^|/)(auth\.txt|.*\.authurl|\.env(\..+)?)$' >/dev/null; then
+  echo "❌ Arquivos de auth detectados no historico do repo:"
+  git ls-files | grep -E '(^|/)(auth\.txt|.*\.authurl|\.env(\..+)?)$'
+  echo "Remova com: git rm --cached <arquivo> && git commit"
+  exit 1
+fi
+
+# 3. Roda testes dos scripts mjs (rapidos, <1s).
+if ls scripts/__tests__/*.test.mjs >/dev/null 2>&1; then
+  node --test scripts/__tests__/*.test.mjs || exit 1
+fi
