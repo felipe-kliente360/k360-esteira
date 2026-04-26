@@ -1,3 +1,7 @@
+---
+description: Lista PRs, mostra diff, analisa vs CLAUDE.md, aprova ou solicita mudanças
+allowed-tools: Bash, Read
+---
 # GitHub PR — Revisar e Aprovar Pull Requests
 
 Lista, revisa e gerencia Pull Requests do time.

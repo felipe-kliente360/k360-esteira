@@ -1,3 +1,7 @@
+---
+description: Soft reset, checkout ou revert com confirmação antes de ações destrutivas
+allowed-tools: Bash
+---
 # Git Desfazer — Reverter Mudanças com Segurança
 
 Desfaz mudanças de forma segura dependendo da situação.

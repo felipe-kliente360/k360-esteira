@@ -1,3 +1,7 @@
+---
+description: Cria repositório privado, branches develop/staging, proteções de branch
+allowed-tools: Bash
+---
 # Setup do GitHub — Autenticação e Repositório
 
 Autentica no GitHub, cria o repositório e configura tudo via CLI.

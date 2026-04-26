@@ -1,3 +1,7 @@
+---
+description: Confirmação explícita → PR staging→main → aprovação manual → produção
+allowed-tools: Bash, Read
+---
 # Deploy para Produção
 
 Fluxo completo e seguro para mandar o código do staging para produção.

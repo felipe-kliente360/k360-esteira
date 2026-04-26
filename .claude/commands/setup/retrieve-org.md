@@ -1,3 +1,7 @@
+---
+description: Manifest --from-org, retrieve completo, diagnóstico de qualidade
+allowed-tools: Bash, Read, Write
+---
 # Retrieve da Org — Trazer Código Completo para o Projeto
 
 Faz o retrieve completo da org de produção gerando primeiro um

@@ -1,3 +1,8 @@
+---
+description: Novo projeto: clona template → configura → setup completo
+argument-hint: <nome-do-projeto>
+allowed-tools: Bash, Read, Edit, Write
+---
 # Novo Projeto — Criar Projeto Salesforce do Zero
 
 Cria um novo projeto Salesforce a partir do template oficial,

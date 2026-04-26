@@ -1,0 +1,54 @@
+name: 🐛 Bug
+description: Reportar um bug em produção, staging ou dev
+labels: ["bug", "triage"]
+body:
+  - type: dropdown
+    id: env
+    attributes:
+      label: Ambiente
+      options:
+        - prod-org
+        - staging-org
+        - dev-org
+        - local (sandbox)
+    validations:
+      required: true
+
+  - type: textarea
+    id: descricao
+    attributes:
+      label: O que aconteceu
+      description: Descreva o comportamento observado.
+    validations:
+      required: true
+
+  - type: textarea
+    id: esperado
+    attributes:
+      label: Comportamento esperado
+    validations:
+      required: true
+
+  - type: textarea
+    id: passos
+    attributes:
+      label: Passos para reproduzir
+      placeholder: |
+        1. Vai em ...
+        2. Clica em ...
+        3. Erro: ...
+    validations:
+      required: true
+
+  - type: input
+    id: usuario
+    attributes:
+      label: Usuário/Profile afetado
+      description: Quem reproduziu? Em qual Profile/PS?
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / debug
+      description: Cole stack trace, debug log do Apex ou screenshot.
+      render: shell

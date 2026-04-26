@@ -1,3 +1,7 @@
+---
+description: Autentica dev-org, staging-org e prod-org via browser
+allowed-tools: Bash
+---
 # Setup Salesforce — Autenticação das Orgs
 
 Autentica todas as orgs Salesforce e configura o projeto SFDX.

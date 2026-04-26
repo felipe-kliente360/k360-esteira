@@ -1,0 +1,51 @@
+name: ✨ Feature
+description: Propor uma nova feature ou melhoria
+labels: ["enhancement", "triage"]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: Problema / dor
+      description: Que problema essa feature resolve?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposta
+    attributes:
+      label: Proposta
+      description: O que você sugere fazer?
+    validations:
+      required: true
+
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: Tipo de mudança
+      options:
+        - Apex (classe/trigger)
+        - LWC
+        - Flow / automação
+        - Custom Object / Field
+        - Permission Set / Profile
+        - Integração externa
+        - CI/CD / DevOps
+        - Documentação
+    validations:
+      required: true
+
+  - type: textarea
+    id: aceitacao
+    attributes:
+      label: Critérios de aceitação
+      placeholder: |
+        - [ ] ...
+        - [ ] ...
+    validations:
+      required: true
+
+  - type: input
+    id: design
+    attributes:
+      label: Skill de design rodada?
+      placeholder: "ex: /project:design/data-model em DD/MM"

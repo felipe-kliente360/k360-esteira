@@ -1,0 +1,8 @@
+**/lwc/**/*.css
+**/lwc/**/*.html
+**/lwc/jsconfig.json
+**/aura/**
+**/staticresources/**
+node_modules/
+.sfdx/
+coverage/

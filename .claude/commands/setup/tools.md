@@ -1,3 +1,7 @@
+---
+description: Instala Homebrew/winget, Node.js, Claude Code, sf CLI, gh CLI, Antigravity, Java 21
+allowed-tools: Bash
+---
 # Setup — Instalação de Ferramentas (Mac e Windows)
 
 Instala e configura todas as ferramentas necessárias do zero.

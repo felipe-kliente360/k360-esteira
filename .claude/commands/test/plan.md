@@ -1,3 +1,8 @@
+---
+description: Plano de cenários (positivo/negativo/edge/bulk/segurança/callouts) antes de codar
+argument-hint: [arquivo-ou-classe]
+allowed-tools: Read, Write
+---
 # Plan Apex Tests — Planejamento de Testes Antes de Codar
 
 Gera um plano completo de cenários de teste para uma Apex Class ou Trigger

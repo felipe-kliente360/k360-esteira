@@ -1,3 +1,7 @@
+---
+description: ERD textual + especificação de objetos, campos, relacionamentos + checklist de limites
+allowed-tools: Read, Write
+---
 # Design Data Model — Modelagem de Objetos Pré-Configuração
 
 Projeta objetos custom, campos, relacionamentos e RecordTypes ANTES

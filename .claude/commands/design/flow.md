@@ -1,3 +1,7 @@
+---
+description: Planeja Flow antes do Flow Builder: tipo, elementos, bulkification, conflitos
+allowed-tools: Read, Write
+---
 # Design Flow Architecture — Planejamento de Automação
 
 Planeja a arquitetura de um Flow ou conjunto de automações ANTES de

@@ -1,3 +1,7 @@
+---
+description: Mostra diff, sugere commit Conventional, faz push
+allowed-tools: Bash, Read
+---
 # Rotina de Fim do Dia
 
 Salva e documenta todo o trabalho feito no dia.

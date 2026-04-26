@@ -130,25 +130,39 @@ feature/* → develop → staging → main
 ```
 meu-projeto/
 ├── .claude/
-│   ├── commands/                ← 28 comandos Claude prontos
-│   │   ├── run/*.md             ← orquestradores (sequências completas)
-│   │   ├── setup-*.md           ← configuração inicial
-│   │   ├── deploy-*.md          ← deploy e CI/CD
-│   │   ├── git-*.md             ← controle de versão
-│   │   ├── mcp-*.md             ← acesso à org
-│   │   ├── design/lwc.md        ← skill de design SLDS (agora em subpasta)
-│   │   └── *.md                 ← rotina diária
-│   ├── references/              ← base de conhecimento das skills de design
+│   ├── commands/                ← 49 comandos Claude prontos (11 grupos)
+│   │   ├── run/                 ← orquestradores (sequências completas)
+│   │   ├── setup/               ← configuração inicial
+│   │   ├── day/                 ← rotina diária
+│   │   ├── git/                 ← controle de versão
+│   │   ├── deploy/              ← deploy e CI/CD
+│   │   ├── mcp/                 ← acesso à org em tempo real
+│   │   ├── design/              ← skills de design pré-coding
+│   │   ├── review/              ← skills de code review
+│   │   ├── test/                ← skills de testes
+│   │   ├── doc/                 ← skills de documentação
+│   │   └── analyze/             ← análise de impacto e diagnóstico
+│   ├── references/              ← base de conhecimento das skills
+│   │   ├── apex-best-practices.md
+│   │   ├── data-model-best-practices.md
+│   │   ├── flow-best-practices.md
+│   │   ├── lwc-best-practices.md
+│   │   ├── pre-coding-design-checklist.md
+│   │   ├── salesforce-page-templates.md
+│   │   ├── security-best-practices.md
 │   │   ├── slds-components-catalog.md
 │   │   ├── slds-tokens-quickref.md
-│   │   ├── salesforce-page-templates.md
-│   │   └── pre-coding-design-checklist.md
-│   └── mcp.json                 ← configuração MCP (Salesforce DX)
+│   │   └── communication-style.md  ← compartilhado entre CLAUDE.md e AGENTS.md
+│   ├── mcp.json                 ← configuração MCP (Salesforce DX)
+│   └── settings.json            ← permissions e config do Claude Code
 ├── .github/
-│   └── workflows/
-│       ├── validate-pr.yml      ← CI: valida todo PR na dev-org
-│       ├── deploy-staging.yml   ← CD: deploy automático no sandbox
-│       └── deploy-prod.yml      ← CD: deploy em produção (aprovação manual)
+│   ├── workflows/
+│   │   ├── validate-pr.yml      ← CI: lint + valida PR (target-aware)
+│   │   ├── deploy-staging.yml   ← CD: deploy automático no sandbox
+│   │   └── deploy-prod.yml      ← CD: deploy em produção (aprovação manual)
+│   ├── pull_request_template.md ← checklist obrigatório do PR
+│   ├── CODEOWNERS               ← reviewers automáticos
+│   └── dependabot.yml           ← updates automáticos
 ├── force-app/main/default/
 │   ├── lwc/                     ← Lightning Web Components
 │   ├── classes/                 ← Apex Classes e Testes
@@ -159,15 +173,22 @@ meu-projeto/
 │   └── profiles/                ← Profiles
 ├── manifest/
 │   └── package.xml              ← tipos de metadado para retrieve/deploy
-├── scripts/apex/                ← scripts Apex anônimos
+├── scripts/
+│   ├── apex/                    ← scripts Apex anônimos
+│   └── generate-command-catalog.mjs ← gera tabelas do README a partir de frontmatter
+├── docs/                        ← documentação do projeto (no .gitignore parcial)
 ├── CLAUDE.md                    ← instruções para Claude Code (editar!)
 ├── AGENTS.md                    ← regras para agentes Antigravity (editar!)
 ├── sfdx-project.json
+├── package.json                 ← lwc-jest, ESLint, Prettier
+├── .editorconfig
+├── .prettierrc
+├── .eslintrc.json
 ├── .gitignore
-└── .forceignore
+└── .forceignore                 ← exclui .claude/, docs/, manifest/, scripts/ do deploy
 ```
 
-> `.claude/` fica no `.forceignore` — nunca é deployado para a org Salesforce.
+> `.claude/`, `docs/`, `manifest/` e `scripts/` ficam no `.forceignore` — nunca são deployados para a org Salesforce.
 
 ---
 
@@ -381,115 +402,117 @@ Fluxo: **escreve na IDE → commit → PR → CI/CD valida → deploy automátic
 
 ## Referência completa de comandos
 
+> Esta seção é **gerada automaticamente** a partir do frontmatter dos arquivos
+> em `.claude/commands/`. Para regenerar após adicionar/editar comandos:
+>
+> ```bash
+> node scripts/generate-command-catalog.mjs
+> ```
+
+<!-- COMMAND-CATALOG:START -->
+
 ### 🎯 run/ — Orquestradores
 
 | Comando | O que faz |
 |---|---|
-| `/project:run/setup-completo` | Setup inicial: ferramentas → Git → GitHub → orgs → secrets → retrieve → MCP |
+| `/project:run/deploy-completo` | Deploy completo: CI check → staging → revisão PR → produção |
 | `/project:run/dia-completo` | Rotina do dia: início → desenvolvimento → sync → fim |
-| `/project:run/deploy-completo` | Deploy: CI check → staging → revisão PR → produção |
-| `/project:run/novo-projeto` | Novo projeto: clona template → configura → setup completo |
-| `/project:run/org-diagnostico` | Orquestra as 3 etapas: setup/empresa-contexto → setup/org-metadata → analyze/org-diagnostico. Cada etapa também pode ser executada separadamente |
+| `/project:run/novo-projeto <nome-do-projeto>` | Novo projeto: clona template → configura → setup completo |
+| `/project:run/org-diagnostico` | Orquestra empresa-contexto → org-metadata → analyze/org-diagnostico |
+| `/project:run/setup-completo` | Setup inicial: ferramentas → Git → GitHub → orgs → secrets → retrieve → MCP |
 
 ### 🛠️ setup/ — Configuração Inicial
 
 | Comando | O que faz |
 |---|---|
-| `/project:setup/tools` | Instala Homebrew/winget, Node.js, Claude Code, sf CLI, gh CLI, Antigravity, Java 21 |
-| `/project:setup/git` | Configura Git com identidade, branch padrão main e aliases (st, co, lg, undo) |
+| `/project:setup/branch-protection` | Aplica regras de proteção via gh api - require PR, status checks, reviews |
+| `/project:setup/empresa-contexto` | Coleta contexto estratégico e prioridades em docs/empresa-contexto.md |
+| `/project:setup/git` | Configura Git com identidade, branch padrão e aliases (st, co, lg, undo) |
 | `/project:setup/github` | Cria repositório privado, branches develop/staging, proteções de branch |
+| `/project:setup/mcp` | Instala @salesforce/mcp e configura .claude/mcp.json |
+| `/project:setup/org-metadata` | Retrieve completo + relatórios + Repomix em docs/org-completo.xml |
+| `/project:setup/retrieve-org` | Manifest --from-org, retrieve completo, diagnóstico de qualidade |
 | `/project:setup/salesforce` | Autentica dev-org, staging-org e prod-org via browser |
 | `/project:setup/secrets` | Gera Auth URLs e salva SF_AUTH_URL_* no GitHub |
-| `/project:setup/retrieve-org` | Gera manifest com `--from-org`, retrieve completo, diagnóstico de qualidade |
-| `/project:setup/mcp` | Instala @salesforce/mcp e configura .claude/mcp.json |
-| `/project:setup/empresa-contexto` | Coleta e salva contexto estratégico e prioridades da empresa em `docs/empresa-contexto.md`. Reutilizável para atualizar prioridades sem refazer o diagnóstico completo |
-| `/project:setup/org-metadata` | Conecta na org, faz retrieve completo, coleta relatórios (usuários, cobertura, limites, audit trail) e empacota tudo com Repomix em `docs/org-completo.xml` |
+| `/project:setup/tools` | Instala Homebrew/winget, Node.js, Claude Code, sf CLI, gh CLI, Antigravity, Java 21 |
 
 ### 📅 day/ — Rotina Diária
 
 | Comando | O que faz |
 |---|---|
-| `/project:day/inicio` | git pull develop, mostra log 24h do time, checkout na branch, merge develop |
-| `/project:day/nova-feature NOME` | Cria branch `feature/NOME` sincronizada com develop |
-| `/project:day/sync` | Stash → pull develop → merge na branch → stash pop → resolve conflitos |
-| `/project:day/status` | Branch atual, PRs abertos, últimos runs do CI/CD, próxima ação |
 | `/project:day/fim` | Mostra diff, sugere commit Conventional, faz push |
+| `/project:day/inicio` | git pull develop, log 24h, checkout na branch, merge develop |
+| `/project:day/nova-feature <nome-da-feature>` | Cria branch feature/NOME sincronizada com develop |
+| `/project:day/status` | Branch atual, PRs abertos, últimos runs do CI/CD, próxima ação |
+| `/project:day/sync` | Stash → pull develop → merge na branch → stash pop → resolve conflitos |
 
 ### 🔀 git/ — Controle de Versão
 
 | Comando | O que faz |
 |---|---|
-| `/project:git/abrir-pr` | Analisa commits, gera título e descrição automáticos, cria PR via gh CLI |
-| `/project:git/resolver-conflito` | Analisa as duas versões em conflito, resolve mantendo ambas as funcionalidades |
-| `/project:git/historico` | Histórico em árvore, por arquivo, por autor ou por data |
+| `/project:git/abrir-pr` | Analisa commits, gera título e descrição, cria PR via gh CLI |
 | `/project:git/desfazer` | Soft reset, checkout ou revert com confirmação antes de ações destrutivas |
+| `/project:git/historico` | Histórico em árvore, por arquivo, por autor ou por data |
+| `/project:git/hotfix <nome-do-hotfix>` | Cria branch hotfix/NOME direto de main, plano de fix e backport para develop |
+| `/project:git/resolver-conflito` | Analisa as duas versões em conflito, resolve mantendo ambas funcionalidades |
 
 ### 🚀 deploy/ — Deploy e CI/CD
 
 | Comando | O que faz |
 |---|---|
-| `/project:deploy/staging` | CI verde no develop → PR develop→staging → acompanha deploy |
-| `/project:deploy/prod` | Confirmação explícita → PR staging→main → aprovação manual → produção |
-| `/project:deploy/pr-revisar` | Lista PRs, mostra diff, analisa vs CLAUDE.md, aprova ou solicita mudanças |
 | `/project:deploy/ci-status` | Lista runs, mostra logs de falha, sugere correção, re-executa pipeline |
+| `/project:deploy/pr-revisar` | Lista PRs, mostra diff, analisa vs CLAUDE.md, aprova ou solicita mudanças |
+| `/project:deploy/prod` | Confirmação explícita → PR staging→main → aprovação manual → produção |
+| `/project:deploy/rollback` | Reverte para o último deploy validado (quick deploy ou revert+redeploy) |
+| `/project:deploy/staging` | CI verde no develop → PR develop→staging → acompanha deploy |
+| `/project:deploy/validate-prod` | Validate (check-only) em prod-org sem deploy. Pré-flight do PR staging→main |
 
 ### 🧠 mcp/ — Acesso à Org em Tempo Real
 
 | Comando | O que faz |
 |---|---|
+| `/project:mcp/query [soql-ou-pergunta]` | Consulta objetos, campos, SOQL, cobertura de testes em tempo real |
 | `/project:mcp/status` | Verifica conexão MCP, testa query, re-autentica se necessário |
-| `/project:mcp/query` | Consulta objetos, campos, SOQL, cobertura de testes em tempo real |
 
-### 🎨 design/ — Design e Planejamento Pré-Coding
-
-| Comando | O que faz |
-|---|---|
-| `/project:design/lwc` | Mockup visual SLDS pré-coding: coleta requisitos → mapeia componentes → gera HTML com todos os estados + design rationale |
-
-### 🔬 review/ e test/ — Qualidade Apex
+### 🎨 design/ — Design Pré-Coding
 
 | Comando | O que faz |
 |---|---|
-| `/project:review/apex` | Code review completo: bulkification, governor limits, segurança CRUD/FLS, padrão trigger handler, tratamento de erros, nomenclatura. Classifica achados em BLOCKER / WARNING / SUGGESTION |
-| `/project:test/plan` | Analisa classe ou trigger e gera plano de cenários de teste (positivo, negativo, edge case, bulk 200 registros, segurança, callouts) antes de escrever código |
-| `/project:test/generate` | Gera classe de teste completa com @testSetup, TestDataFactory, mocks para callouts, System.runAs para segurança e cobertura estimada ≥ 85% |
+| `/project:design/data-model` | ERD textual + especificação de objetos, campos, relacionamentos + checklist de limites |
+| `/project:design/flow` | Planeja Flow antes do Flow Builder: tipo, elementos, bulkification, conflitos |
+| `/project:design/lwc` | Mockup visual SLDS pré-coding: requisitos → componentes → HTML com estados |
+| `/project:design/permissions` | Profiles thin + Permission Sets + PSGs + matriz objeto × papel + OWD |
+| `/project:design/rest-integration` | Analisa Swagger/Postman → entrevista → especificação → código em 5 camadas |
 
-### 🔐 review/ — Segurança e Review
-
-Junto com `review/apex` e `review/lwc`:
-
-| Comando | O que faz |
-|---|---|
-| `/project:review/security` | Auditoria das 4 camadas do modelo de segurança Salesforce: CRUD/FLS (Profiles/Permission Sets), OWD + Sharing Rules, Apex security, dados pessoais/LGPD. Modos: completo, apex, profiles, sharing, lgpd |
-| `/project:design/data-model` | Projeta objetos, campos, relacionamentos e RecordTypes antes de criar na org. Gera ERD textual, decisões de modelagem, alertas de limites e checklist pré-implementação |
-| `/project:design/flow` | Planeja Flows antes de abrir o Flow Builder: escolhe tipo (Before/After Save, Scheduled, Screen), mapeia elementos, verifica bulkification e conflitos com triggers e flows existentes |
-| `/project:design/permissions` | Arquiteta Profiles "thin" + Permission Sets granulares + Permission Set Groups por papel. Propõe OWD e gera matriz de acesso objeto × papel |
-
-### 🔍 review/ — Qualidade LWC
+### 🔬 review/ — Code Review
 
 | Comando | O que faz |
 |---|---|
-| `/project:review/lwc` | Code review de LWC: @wire vs imperativo, SLDS tokens, performance, acessibilidade ARIA, comunicação entre componentes, estados de loading/error |
+| `/project:review/apex [arquivo-ou-classe]` | Code review Apex: bulkification, governor limits, CRUD/FLS, trigger handler |
+| `/project:review/lwc [componente]` | Code review LWC: @wire, SLDS tokens, performance, ARIA, estados de loading/error |
+| `/project:review/security [modo:completo|apex|profiles|sharing|lgpd]` | Auditoria de segurança: CRUD/FLS, OWD+Sharing, Apex security, LGPD |
+
+### 🧪 test/ — Testes
+
+| Comando | O que faz |
+|---|---|
+| `/project:test/coverage-check` | Roda apex run test local e falha se classe ficar abaixo de 85% |
+| `/project:test/data-factory` | Cria/atualiza TestDataFactory.cls baseado nos campos obrigatórios reais da org |
+| `/project:test/generate [arquivo-ou-classe]` | Gera classe de teste com @testSetup, mocks, System.runAs, cobertura ≥85% |
+| `/project:test/plan [arquivo-ou-classe]` | Plano de cenários (positivo/negativo/edge/bulk/segurança/callouts) antes de codar |
 
 ### 📚 doc/ — Documentação
 
 | Comando | O que faz |
 |---|---|
-| `/project:doc/tecnica` | Gera documentação técnica de classe ou componente a partir do código: propósito, dependências, fluxo de dados, limitações, histórico |
-| `/project:doc/release-notes` | Gera release notes desde a última tag: dev log técnico interno + relatório executivo em linguagem de negócio para o cliente |
+| `/project:doc/release-notes` | Release notes desde a última tag: dev log técnico + relatório executivo |
+| `/project:doc/tecnica [arquivo-ou-classe]` | Documentação técnica: propósito, dependências, fluxo de dados, limitações, histórico |
 
-### 🧪 test/ — Testes e Dados
-
-| Comando | O que faz |
-|---|---|
-| `/project:test/data-factory` | Cria ou atualiza `TestDataFactory.cls` com métodos para todos os objetos do projeto, baseados nos campos obrigatórios reais da org |
-
-### 🔎 analyze/ — Análise de Impacto
+### 🔎 analyze/ — Análise
 
 | Comando | O que faz |
 |---|---|
-| `/project:analyze/impact` | Antes de modificar campo, classe ou componente: mapeia todas as dependências (Apex, Flows, LWC, Layouts, Relatórios) e estima esforço e risco da mudança |
-| `/project:analyze/org-diagnostico` | Lê `docs/empresa-contexto.md` + `docs/org-completo.xml` e gera 3 documentos: sumário executivo, diagnóstico técnico e relatório para C-level. Pode ser re-executado sem novo retrieve |
+| `/project:analyze/impact <arquivo-ou-api-name>` | Mapeia dependências antes de modificar campo/classe/componente. Estima esforço e risco |
+| `/project:analyze/org-diagnostico` | Lê empresa-contexto.md + org-completo.xml → 3 documentos: executivo, técnico, C-level |
 
-
-[tabela atualizada nas seções acima]
+<!-- COMMAND-CATALOG:END -->

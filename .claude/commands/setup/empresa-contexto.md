@@ -1,3 +1,7 @@
+---
+description: Coleta contexto estratégico e prioridades em docs/empresa-contexto.md
+allowed-tools: Read, Write, Edit
+---
 # Setup — Contexto da Empresa
 
 Coleta e salva o contexto estratégico da empresa em docs/empresa-contexto.md.

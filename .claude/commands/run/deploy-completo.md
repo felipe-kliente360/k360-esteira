@@ -1,3 +1,7 @@
+---
+description: Deploy completo: CI check → staging → revisão PR → produção
+allowed-tools: Bash, Read
+---
 # Deploy Completo — Staging até Produção
 
 Orquestra o fluxo completo de deploy: do develop até a produção,

@@ -1,3 +1,7 @@
+---
+description: Branch atual, PRs abertos, últimos runs do CI/CD, próxima ação
+allowed-tools: Bash
+---
 # Status do Projeto
 
 Mostra uma visão geral completa do estado atual do projeto e do time.

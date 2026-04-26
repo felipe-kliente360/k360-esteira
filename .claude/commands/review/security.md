@@ -1,3 +1,8 @@
+---
+description: Auditoria de segurança: CRUD/FLS, OWD+Sharing, Apex security, LGPD
+argument-hint: [modo:completo|apex|profiles|sharing|lgpd]
+allowed-tools: Read, Bash
+---
 # Review Security — Auditoria de Segurança Salesforce
 
 Faz auditoria completa de segurança da org ou de um componente específico,

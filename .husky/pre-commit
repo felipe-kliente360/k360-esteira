@@ -1,0 +1,8 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+# Guarda: MCP nunca pode apontar para staging/prod.
+node scripts/check-mcp-target.mjs || exit 1
+
+# Roda lint-staged só nos arquivos staged.
+npx lint-staged

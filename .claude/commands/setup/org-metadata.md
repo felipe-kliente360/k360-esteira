@@ -1,3 +1,7 @@
+---
+description: Retrieve completo + relatórios + Repomix em docs/org-completo.xml
+allowed-tools: Bash, Read, Write
+---
 # Setup — Coleta de Metadados da Org
 
 Conecta na org Salesforce, coleta todos os dados relevantes e empacota

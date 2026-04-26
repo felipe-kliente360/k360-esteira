@@ -1,3 +1,8 @@
+---
+description: Mapeia dependências antes de modificar campo/classe/componente. Estima esforço e risco
+argument-hint: <arquivo-ou-api-name>
+allowed-tools: Bash, Read
+---
 # Analyze Impact — Análise de Impacto de Mudanças
 
 Antes de modificar um componente existente, mapeia todas as

@@ -1,3 +1,7 @@
+---
+description: Release notes desde a última tag: dev log técnico + relatório executivo
+allowed-tools: Bash, Read, Write
+---
 # Doc Release Notes — Notas de Release para o Cliente
 
 Gera release notes estruturadas desde a última tag de versão,

@@ -1,3 +1,7 @@
+---
+description: Gera Auth URLs e salva SF_AUTH_URL_* no GitHub
+allowed-tools: Bash
+---
 # Setup Secrets — Configurar CI/CD no GitHub
 
 Gera os Auth URLs das orgs e salva como secrets no GitHub para o CI/CD funcionar.

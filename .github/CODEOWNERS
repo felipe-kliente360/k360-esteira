@@ -1,0 +1,33 @@
+# ═══════════════════════════════════════════════════
+# CODEOWNERS — review automático por área
+# ═══════════════════════════════════════════════════
+# Sintaxe: <padrão> <@user-ou-time>
+# Edite os times/usuários para os do seu projeto.
+# Documentação: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-security/customizing-your-repository/about-code-owners
+
+# Default — todo arquivo precisa de pelo menos 1 reviewer
+*                                       @Kliente-360/dev-team
+
+# Áreas críticas — revisão extra obrigatória
+/force-app/main/default/profiles/       @Kliente-360/security-leads
+/force-app/main/default/permissionsets/ @Kliente-360/security-leads
+/force-app/main/default/sharingRules/   @Kliente-360/security-leads
+
+# Triggers e classes Apex — tech lead
+/force-app/main/default/triggers/       @Kliente-360/tech-leads
+/force-app/main/default/classes/        @Kliente-360/tech-leads
+
+# Integrações
+/force-app/main/default/namedCredentials/  @Kliente-360/integration-leads
+/force-app/main/default/connectedApps/     @Kliente-360/integration-leads
+/force-app/main/default/remoteSiteSettings/ @Kliente-360/integration-leads
+
+# Infraestrutura — só admins
+/.github/workflows/                     @Kliente-360/devops
+/manifest/                              @Kliente-360/devops
+/sfdx-project.json                      @Kliente-360/devops
+
+# Padrões e configuração do projeto
+/CLAUDE.md                              @Kliente-360/tech-leads
+/AGENTS.md                              @Kliente-360/tech-leads
+/.claude/                               @Kliente-360/tech-leads

@@ -1,3 +1,8 @@
+---
+description: Gera classe de teste com @testSetup, mocks, System.runAs, cobertura ≥85%
+argument-hint: [arquivo-ou-classe]
+allowed-tools: Read, Write
+---
 # Generate Apex Tests — Geração de Classes de Teste
 
 Gera a classe de teste Apex completa para uma classe ou trigger existente,

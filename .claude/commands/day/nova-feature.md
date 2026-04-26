@@ -1,3 +1,8 @@
+---
+description: Cria branch feature/NOME sincronizada com develop
+argument-hint: <nome-da-feature>
+allowed-tools: Bash
+---
 # Nova Feature
 
 Cria uma nova feature branch pronta para desenvolvimento.

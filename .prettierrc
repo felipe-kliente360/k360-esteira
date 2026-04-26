@@ -1,0 +1,39 @@
+{
+  "trailingComma": "none",
+  "printWidth": 120,
+  "tabWidth": 4,
+  "useTabs": false,
+  "singleQuote": true,
+  "semi": true,
+  "bracketSpacing": true,
+  "arrowParens": "always",
+  "endOfLine": "lf",
+  "overrides": [
+    {
+      "files": ["**/lwc/**/*.{js,html,css}", "**/aura/**/*.{js,html,css}"],
+      "options": {
+        "tabWidth": 2
+      }
+    },
+    {
+      "files": "*.{json,yml,yaml,md}",
+      "options": {
+        "tabWidth": 2
+      }
+    },
+    {
+      "files": "*.{cls,trigger,apex,page,component}",
+      "options": {
+        "parser": "apex",
+        "tabWidth": 4,
+        "printWidth": 120
+      }
+    },
+    {
+      "files": ["**/lwc/**/*.html", "**/aura/**/*.cmp"],
+      "options": {
+        "parser": "lwc"
+      }
+    }
+  ]
+}

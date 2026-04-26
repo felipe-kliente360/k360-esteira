@@ -1,3 +1,7 @@
+---
+description: Analisa as duas versões em conflito, resolve mantendo ambas funcionalidades
+allowed-tools: Bash, Read, Edit
+---
 # Resolver Conflitos
 
 Resolve conflitos de merge de forma inteligente mantendo as duas funcionalidades.

@@ -1,3 +1,7 @@
+---
+description: Profiles thin + Permission Sets + PSGs + matriz objeto × papel + OWD
+allowed-tools: Read, Write
+---
 # Design Permissions — Arquitetura de Profiles e Permission Sets
 
 Projeta a estrutura de Profiles e Permission Sets para um projeto

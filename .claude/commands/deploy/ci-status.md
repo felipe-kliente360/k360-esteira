@@ -1,3 +1,7 @@
+---
+description: Lista runs, mostra logs de falha, sugere correção, re-executa pipeline
+allowed-tools: Bash, Read
+---
 # GitHub CI — Acompanhar e Depurar Pipelines
 
 Monitora o status do CI/CD e ajuda a resolver falhas.

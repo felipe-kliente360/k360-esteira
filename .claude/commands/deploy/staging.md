@@ -1,3 +1,7 @@
+---
+description: CI verde no develop → PR develop→staging → acompanha deploy
+allowed-tools: Bash, Read
+---
 # Deploy para Staging
 
 Fluxo completo para mandar o código do develop para o sandbox.

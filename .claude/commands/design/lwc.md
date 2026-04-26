@@ -1,3 +1,7 @@
+---
+description: Mockup visual SLDS pré-coding: requisitos → componentes → HTML com estados
+allowed-tools: Read, Write
+---
 # Design LWC — Mockup Visual Pré-Coding
 
 Gera mockup visual de alta fidelidade de um componente LWC usando SLDS,

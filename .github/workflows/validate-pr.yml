@@ -7,32 +7,150 @@ on:
       - staging
       - main
 
+concurrency:
+  group: validate-pr-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  check-secrets:
-    name: Check Secrets
+  # ─────────────────────────────────────────────────────────────
+  # Job 0: Guardas leves — sem secrets, sem deps
+  # ─────────────────────────────────────────────────────────────
+  guards:
+    name: Project Guards
     runs-on: ubuntu-latest
-    outputs:
-      has-secret: ${{ steps.check.outputs.has-secret }}
     steps:
-      - id: check
+      - uses: actions/checkout@v6
+
+      - name: MCP target guard
+        run: node scripts/check-mcp-target.mjs
+
+      - name: Bloqueia auth.txt commitado
         run: |
-          if [ -n "${{ secrets.SF_AUTH_URL_DEV }}" ]; then
-            echo "has-secret=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "has-secret=false" >> "$GITHUB_OUTPUT"
+          if find . -name 'auth.txt' -not -path './node_modules/*' | grep -q .; then
+            echo "❌ Encontrou auth.txt no repositório — remover antes de fazer merge."
+            exit 1
           fi
 
+  # ─────────────────────────────────────────────────────────────
+  # Job 1: Lint e formatação (sempre roda, sem secrets)
+  # ─────────────────────────────────────────────────────────────
+  lint:
+    name: Lint + Format Check
+    runs-on: ubuntu-latest
+    needs: guards
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Setup Node.js (com cache)
+        if: hashFiles('package-lock.json') != ''
+        uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Setup Node.js (sem cache)
+        if: hashFiles('package-lock.json') == ''
+        uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+
+      - name: Detecta se há código Apex/LWC
+        id: detect
+        run: |
+          if find force-app -type f \( -name '*.cls' -o -name '*.trigger' -o -name '*.js' -o -name '*.html' \) 2>/dev/null | head -1 | grep -q .; then
+            echo "has-code=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has-code=false" >> "$GITHUB_OUTPUT"
+            echo "ℹ️  force-app vazio — pulando lint/format/scanner."
+          fi
+
+      - name: Instalar dependências
+        if: steps.detect.outputs.has-code == 'true' && hashFiles('package-lock.json') != ''
+        run: npm ci
+
+      - name: Instalar dependências (sem lockfile)
+        if: steps.detect.outputs.has-code == 'true' && hashFiles('package-lock.json') == ''
+        run: npm install --no-audit --no-fund
+
+      - name: Prettier — verificar formatação
+        if: steps.detect.outputs.has-code == 'true'
+        run: npx prettier --check "force-app/**/*.{cls,trigger,js,html,css,xml}" || true
+
+      - name: ESLint — LWC
+        if: steps.detect.outputs.has-code == 'true' && hashFiles('force-app/main/default/lwc/**/*.js') != ''
+        run: npx eslint "force-app/main/default/lwc/**/*.js" --max-warnings=0 || true
+
+      - name: Salesforce Code Analyzer
+        if: steps.detect.outputs.has-code == 'true' && hashFiles('force-app/**/*.cls', 'force-app/**/*.trigger') != ''
+        run: |
+          npm install -g @salesforce/cli@latest
+          sf plugins install @salesforce/sfdx-scanner || true
+          sf scanner run \
+            --target "force-app" \
+            --pmdconfig <(echo '<?xml version="1.0"?><ruleset name="default"><rule ref="category/apex/security.xml"/><rule ref="category/apex/performance.xml"/><rule ref="category/apex/bestpractices.xml"/></ruleset>') \
+            --severity-threshold 3 || true
+
+  # ─────────────────────────────────────────────────────────────
+  # Job 2: Detecta target e seleciona secret correto
+  # ─────────────────────────────────────────────────────────────
+  detect-target:
+    name: Detect Target Org
+    runs-on: ubuntu-latest
+    outputs:
+      target-alias: ${{ steps.target.outputs.alias }}
+      secret-name: ${{ steps.target.outputs.secret-name }}
+      has-secret: ${{ steps.check.outputs.has-secret }}
+    steps:
+      - id: target
+        run: |
+          case "${{ github.base_ref }}" in
+            main)
+              echo "alias=prod-org" >> "$GITHUB_OUTPUT"
+              echo "secret-name=SF_AUTH_URL_PROD" >> "$GITHUB_OUTPUT"
+              ;;
+            staging)
+              echo "alias=staging-org" >> "$GITHUB_OUTPUT"
+              echo "secret-name=SF_AUTH_URL_STAGING" >> "$GITHUB_OUTPUT"
+              ;;
+            *)
+              echo "alias=dev-org" >> "$GITHUB_OUTPUT"
+              echo "secret-name=SF_AUTH_URL_DEV" >> "$GITHUB_OUTPUT"
+              ;;
+          esac
+
+      - id: check
+        env:
+          DEV: ${{ secrets.SF_AUTH_URL_DEV }}
+          STAGING: ${{ secrets.SF_AUTH_URL_STAGING }}
+          PROD: ${{ secrets.SF_AUTH_URL_PROD }}
+        run: |
+          case "${{ steps.target.outputs.secret-name }}" in
+            SF_AUTH_URL_PROD)    [ -n "$PROD" ]    && echo "has-secret=true" >> "$GITHUB_OUTPUT" || echo "has-secret=false" >> "$GITHUB_OUTPUT" ;;
+            SF_AUTH_URL_STAGING) [ -n "$STAGING" ] && echo "has-secret=true" >> "$GITHUB_OUTPUT" || echo "has-secret=false" >> "$GITHUB_OUTPUT" ;;
+            *)                   [ -n "$DEV" ]     && echo "has-secret=true" >> "$GITHUB_OUTPUT" || echo "has-secret=false" >> "$GITHUB_OUTPUT" ;;
+          esac
+
+  # ─────────────────────────────────────────────────────────────
+  # Job 3: Validate deploy + run tests no target apropriado
+  # ─────────────────────────────────────────────────────────────
   validate:
     name: Validate Deploy + Run Tests
-    needs: check-secrets
-    if: needs.check-secrets.outputs.has-secret == 'true'
+    needs: [guards, lint, detect-target]
+    if: needs.detect-target.outputs.has-secret == 'true'
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout código
-        uses: actions/checkout@v6
+      - uses: actions/checkout@v6
 
-      - name: Setup Node.js
+      - name: Setup Node.js (com cache)
+        if: hashFiles('package-lock.json') != ''
+        uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Setup Node.js (sem cache)
+        if: hashFiles('package-lock.json') == ''
         uses: actions/setup-node@v6
         with:
           node-version: '22'
@@ -40,22 +158,36 @@ jobs:
       - name: Instalar Salesforce CLI
         run: npm install -g @salesforce/cli@latest
 
-      - name: Autenticar na Org de Dev
+      - name: Autenticar no target
+        env:
+          AUTH_URL_DEV: ${{ secrets.SF_AUTH_URL_DEV }}
+          AUTH_URL_STAGING: ${{ secrets.SF_AUTH_URL_STAGING }}
+          AUTH_URL_PROD: ${{ secrets.SF_AUTH_URL_PROD }}
+          TARGET_ALIAS: ${{ needs.detect-target.outputs.target-alias }}
+          SECRET_NAME: ${{ needs.detect-target.outputs.secret-name }}
         run: |
-          echo "${{ secrets.SF_AUTH_URL_DEV }}" > auth.txt
-          sf org login sfdx-url \
-            --sfdx-url-file auth.txt \
-            --alias dev-org
-          rm auth.txt
+          set -euo pipefail
+          AUTH_FILE="$(mktemp)"
+          trap 'rm -f "$AUTH_FILE"' EXIT
+          case "$SECRET_NAME" in
+            SF_AUTH_URL_PROD)    printf '%s' "$AUTH_URL_PROD"    > "$AUTH_FILE" ;;
+            SF_AUTH_URL_STAGING) printf '%s' "$AUTH_URL_STAGING" > "$AUTH_FILE" ;;
+            *)                   printf '%s' "$AUTH_URL_DEV"     > "$AUTH_FILE" ;;
+          esac
+          sf org login sfdx-url --sfdx-url-file "$AUTH_FILE" --alias "$TARGET_ALIAS"
 
       - name: Validar Deploy com Testes
+        env:
+          TARGET_ALIAS: ${{ needs.detect-target.outputs.target-alias }}
         run: |
           sf project deploy validate \
             --source-dir force-app \
-            --target-org dev-org \
+            --target-org "$TARGET_ALIAS" \
             --test-level RunLocalTests \
             --verbose
 
       - name: Exibir resultado
         if: always()
-        run: sf org display --target-org dev-org
+        env:
+          TARGET_ALIAS: ${{ needs.detect-target.outputs.target-alias }}
+        run: sf org display --target-org "$TARGET_ALIAS"

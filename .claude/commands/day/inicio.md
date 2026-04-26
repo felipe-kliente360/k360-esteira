@@ -1,3 +1,7 @@
+---
+description: git pull develop, log 24h, checkout na branch, merge develop
+allowed-tools: Bash
+---
 # Rotina de Início do Dia
 
 Executa a rotina completa de início do dia de desenvolvimento.

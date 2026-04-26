@@ -1,3 +1,7 @@
+---
+description: Analisa commits, gera título e descrição, cria PR via gh CLI
+allowed-tools: Bash, Read
+---
 # Abrir Pull Request
 
 Abre um PR completo e bem documentado para o develop.

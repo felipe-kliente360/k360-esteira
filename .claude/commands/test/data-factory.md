@@ -1,3 +1,7 @@
+---
+description: Cria/atualiza TestDataFactory.cls baseado nos campos obrigatórios reais da org
+allowed-tools: Bash, Read, Write, Edit
+---
 # Generate Test Data Factory — TestDataFactory Completo
 
 Cria ou atualiza a classe TestDataFactory do projeto com métodos para

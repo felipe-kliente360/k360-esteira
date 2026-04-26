@@ -1,3 +1,7 @@
+---
+description: Histórico em árvore, por arquivo, por autor ou por data
+allowed-tools: Bash
+---
 # Git Histórico — Visualizar e Navegar no Histórico
 
 Mostra o histórico do projeto de formas úteis para o dia a dia.

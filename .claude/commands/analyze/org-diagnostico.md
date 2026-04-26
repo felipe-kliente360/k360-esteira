@@ -1,3 +1,7 @@
+---
+description: Lê empresa-contexto.md + org-completo.xml → 3 documentos: executivo, técnico, C-level
+allowed-tools: Read, Write
+---
 # Analyze — Diagnóstico da Org
 
 Lê docs/empresa-contexto.md e docs/org-completo.xml e gera o diagnóstico

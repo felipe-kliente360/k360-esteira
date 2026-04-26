@@ -1,12 +1,59 @@
+# ═══════════════════════════════════════════════════
+# .forceignore — arquivos NUNCA enviados pra org Salesforce
+# ═══════════════════════════════════════════════════
+
+# IDE / editores
 .antigravity/
+.vscode/
+.idea/
+
+# Claude Code (skills, references, settings)
+.claude/
+
+# Git e GitHub
 .git/
 .github/
 .gitignore
+.gitattributes
+
+# Documentação do projeto (não é metadado SF)
+docs/
+README.md
+CLAUDE.md
+AGENTS.md
+*.md
+
+# Build / dependências locais
 node_modules/
+package.json
+package-lock.json
+yarn.lock
+.editorconfig
+.prettierrc
+.prettierignore
+.eslintrc.json
+.eslintignore
+
+# Salesforce DX state
+.sfdx/
+.sf/
+.localdevserver/
+
+# Manifests e scripts auxiliares (não são deploy targets)
+manifest/
+scripts/
+
+# Coverage / logs / tmp
+coverage/
+logs/
 *.log
 *.tmp
+*.bak
+
+# Auth files (proteção extra — nunca commitar nem deployar)
 auth.txt
+*.authurl
+
+# OS junk
 .DS_Store
-.vscode/
-.sfdx/
-.localdevserver/
+Thumbs.db

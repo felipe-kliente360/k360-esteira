@@ -1,3 +1,8 @@
+---
+description: Code review Apex: bulkification, governor limits, CRUD/FLS, trigger handler
+argument-hint: [arquivo-ou-classe]
+allowed-tools: Read, Bash
+---
 # Review Apex — Code Review Automatizado
 
 Faz code review completo de código Apex antes do PR, verificando

@@ -35,6 +35,10 @@
 
     <!-- ═══════════════════════════════════════════════════
          OBJECTS, FIELDS & RELATED
+         Wildcard `*` cobre tudo do tipo, mas alguns tipos
+         (StandardValueSet, GlobalValueSetTranslation) exigem
+         membros explícitos. Regenere com:
+           sf project generate manifest --from-org prod-org
     ═══════════════════════════════════════════════════ -->
     <types>
         <members>*</members>
@@ -83,6 +87,58 @@
     <types>
         <members>*</members>
         <name>SharingReason</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>GlobalValueSet</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>StandardValueSet</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>QuickAction</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>PathAssistant</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>DuplicateRule</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>MatchingRule</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>AssignmentRules</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>AutoResponseRules</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>EscalationRules</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>BusinessHours</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>Holiday</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>Letterhead</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>Translations</name>
     </types>
 
     <!-- ═══════════════════════════════════════════════════
@@ -296,6 +352,10 @@
         <members>*</members>
         <name>EventSubscription</name>
     </types>
+    <types>
+        <members>*</members>
+        <name>LightningMessageChannel</name>
+    </types>
 
     <!-- ═══════════════════════════════════════════════════
          STATIC RESOURCES & DOCUMENTS
@@ -353,5 +413,5 @@
         <name>Settings</name>
     </types>
 
-    <version>62.0</version>
+    <version>64.0</version>
 </Package>

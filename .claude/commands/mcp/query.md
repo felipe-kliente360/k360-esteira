@@ -1,3 +1,8 @@
+---
+description: Consulta objetos, campos, SOQL, cobertura de testes em tempo real
+argument-hint: [soql-ou-pergunta]
+allowed-tools: Bash, Read
+---
 # MCP Query — Consultar a Org em Tempo Real
 
 Executa consultas diretas na org via MCP para obter informações

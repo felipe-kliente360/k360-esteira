@@ -1,3 +1,8 @@
+---
+description: Documentação técnica: propósito, dependências, fluxo de dados, limitações, histórico
+argument-hint: [arquivo-ou-classe]
+allowed-tools: Read, Write
+---
 # Doc Técnica — Documentação Técnica de Componentes
 
 Gera documentação técnica completa de um componente, classe ou módulo

@@ -5,6 +5,10 @@ on:
     branches:
       - staging
 
+concurrency:
+  group: deploy-staging
+  cancel-in-progress: false
+
 jobs:
   check-secrets:
     name: Check Secrets
@@ -13,8 +17,10 @@ jobs:
       has-secret: ${{ steps.check.outputs.has-secret }}
     steps:
       - id: check
+        env:
+          AUTH_URL: ${{ secrets.SF_AUTH_URL_STAGING }}
         run: |
-          if [ -n "${{ secrets.SF_AUTH_URL_STAGING }}" ]; then
+          if [ -n "$AUTH_URL" ]; then
             echo "has-secret=true" >> "$GITHUB_OUTPUT"
           else
             echo "has-secret=false" >> "$GITHUB_OUTPUT"
@@ -25,12 +31,20 @@ jobs:
     needs: check-secrets
     if: needs.check-secrets.outputs.has-secret == 'true'
     runs-on: ubuntu-latest
+    environment: staging
 
     steps:
-      - name: Checkout código
-        uses: actions/checkout@v6
+      - uses: actions/checkout@v6
 
-      - name: Setup Node.js
+      - name: Setup Node.js (com cache)
+        if: hashFiles('package-lock.json') != ''
+        uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Setup Node.js (sem cache)
+        if: hashFiles('package-lock.json') == ''
         uses: actions/setup-node@v6
         with:
           node-version: '22'
@@ -39,12 +53,14 @@ jobs:
         run: npm install -g @salesforce/cli@latest
 
       - name: Autenticar no Sandbox
+        env:
+          AUTH_URL: ${{ secrets.SF_AUTH_URL_STAGING }}
         run: |
-          echo "${{ secrets.SF_AUTH_URL_STAGING }}" > auth.txt
-          sf org login sfdx-url \
-            --sfdx-url-file auth.txt \
-            --alias staging-org
-          rm auth.txt
+          set -euo pipefail
+          AUTH_FILE="$(mktemp)"
+          trap 'rm -f "$AUTH_FILE"' EXIT
+          printf '%s' "$AUTH_URL" > "$AUTH_FILE"
+          sf org login sfdx-url --sfdx-url-file "$AUTH_FILE" --alias staging-org
 
       - name: Deploy com Testes
         run: |

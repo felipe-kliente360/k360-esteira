@@ -1,3 +1,7 @@
+---
+description: Verifica conexão MCP, testa query, re-autentica se necessário
+allowed-tools: Bash
+---
 # MCP Status — Verificar Conexão com a Org
 
 Verifica se o MCP está ativo e a conexão com a org está saudável.

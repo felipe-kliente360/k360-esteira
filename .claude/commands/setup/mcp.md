@@ -1,3 +1,7 @@
+---
+description: Instala @salesforce/mcp e configura .claude/mcp.json
+allowed-tools: Bash, Read, Write
+---
 # Setup MCP — Configurar Salesforce MCP Server
 
 Instala e configura o Salesforce DX MCP Server para que o Claude Code

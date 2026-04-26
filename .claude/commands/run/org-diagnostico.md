@@ -1,3 +1,7 @@
+---
+description: Orquestra empresa-contexto → org-metadata → analyze/org-diagnostico
+allowed-tools: Bash, Read, Write
+---
 # Run — Diagnóstico Completo da Org
 
 Orquestrador que executa os 3 commands de diagnóstico em sequência.

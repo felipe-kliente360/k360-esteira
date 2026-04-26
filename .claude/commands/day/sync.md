@@ -1,3 +1,7 @@
+---
+description: Stash → pull develop → merge na branch → stash pop → resolve conflitos
+allowed-tools: Bash
+---
 # Sincronizar com o Time
 
 Traz as atualizações do time para a branch atual sem perder o trabalho em andamento.

@@ -1,3 +1,8 @@
+---
+description: Code review LWC: @wire, SLDS tokens, performance, ARIA, estados de loading/error
+argument-hint: [componente]
+allowed-tools: Read, Bash
+---
 # Review LWC — Code Review de Lightning Web Components
 
 Code review completo de LWC antes do PR: performance, segurança,

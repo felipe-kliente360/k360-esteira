@@ -1,3 +1,7 @@
+---
+description: Configura Git com identidade, branch padrão e aliases (st, co, lg, undo)
+allowed-tools: Bash
+---
 # Git Setup — Configuração Inicial do Git
 
 Configura o Git com boas práticas para trabalho em time.

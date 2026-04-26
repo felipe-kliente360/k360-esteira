@@ -1,3 +1,7 @@
+---
+description: Rotina do dia: início → desenvolvimento → sync → fim
+allowed-tools: Bash, Read
+---
 # Dia Completo — Rotina Diária Completa
 
 Orquestra a rotina completa do dia: início, desenvolvimento e fim.

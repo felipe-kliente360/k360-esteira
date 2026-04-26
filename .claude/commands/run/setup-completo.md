@@ -1,3 +1,7 @@
+---
+description: Setup inicial: ferramentas → Git → GitHub → orgs → secrets → retrieve → MCP
+allowed-tools: Bash, Read, Write, Edit
+---
 # Setup Completo — Configuração Inicial do Projeto
 
 Orquestra todos os comandos de setup na ordem correta.
