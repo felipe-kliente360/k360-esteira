@@ -61,9 +61,10 @@ public with sharing class ExemploApiService {
             LIMIT 1
         ];
         ExemploApiWrappers.AccountRequest req = ExemploApiWrappers.AccountRequest.fromAccount(acc);
-        HttpResponse resp = ExemploApiHttpService.post('/v1/accounts', req.toJson());
+        String requestJson = req.toJson();
+        HttpResponse resp = ExemploApiHttpService.post('/v1/accounts', requestJson);
         ExemploApiWrappers.ResultStatus status = ExemploApiWrappers.classify(resp.getStatusCode());
-        registrarLog(accountId, resp, status, 1);
+        registrarLog(accountId, requestJson, resp, status, 1);
         if (status == ExemploApiWrappers.ResultStatus.FATAL) {
             throw new ExemploApiException('API rejeitou (HTTP ' + resp.getStatusCode() + '): ' + resp.getBody());
         }
@@ -72,16 +73,19 @@ public with sharing class ExemploApiService {
 
     /**
      * Persiste log da chamada — sempre, sucesso ou falha. Forense.
-     * Truncar Resposta__c se >32k para nao estourar LongTextArea.
+     * Truncar Request/Response se >32k para nao estourar LongTextArea.
      */
     public static void registrarLog(
         Id accountId,
+        String requestBody,
         HttpResponse resp,
         ExemploApiWrappers.ResultStatus status,
         Integer tentativa
     ) {
         String body = resp == null ? '' : (resp.getBody() == null ? '' : resp.getBody());
         if (body.length() > 32000) body = body.substring(0, 32000);
+        String reqBody = requestBody == null ? '' : requestBody;
+        if (reqBody.length() > 32000) reqBody = reqBody.substring(0, 32000);
         ExemploIntegracaoLog__c log = new ExemploIntegracaoLog__c(
             Account__c = accountId,
             HttpStatus__c = resp == null ? null : resp.getStatusCode(),
@@ -89,6 +93,7 @@ public with sharing class ExemploApiService {
             DataHora__c = System.now(),
             Tentativa__c = tentativa,
             Endpoint__c = '/v1/accounts',
+            RequestBody__c = reqBody,
             Resposta__c = body
         );
         Database.insert(log, AccessLevel.SYSTEM_MODE);

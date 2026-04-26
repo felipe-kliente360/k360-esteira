@@ -51,6 +51,12 @@ Nunca deploy direto para prod-org. Nunca deploy manual em producao.
 - Salesforce DX MCP Server conectado a dev-org
 - Consultas de leitura livres, DML exige confirmacao
 - Nunca MCP em prod-org
+- Trocar target com seguranca: `/project:mcp/switch-target <alias>`
+- Multi-org: `.claude/references/multi-org-mcp.md`
+
+## Manifest / Retrieve
+- Wildcard `*` em `package.xml` nao cobre todos os tipos
+- Consultar antes de retrieve: `.claude/references/manifest-wildcard-caveats.md`
 
 ---
 

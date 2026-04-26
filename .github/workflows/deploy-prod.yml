@@ -68,8 +68,23 @@ jobs:
             --source-dir force-app \
             --target-org prod-org \
             --test-level RunLocalTests \
-            --verbose
+            --json \
+            --verbose | tee deploy-result.json
+
+      # IMPORTANTE: ao apagar as classes Exemplo* do projeto,
+      # remover --ignore Exemplo do comando abaixo.
+      - name: Coverage Gate (>=85% por classe)
+        if: always() && hashFiles('deploy-result.json') != ''
+        run: node scripts/coverage-gate.mjs deploy-result.json --min 85 --ignore Exemplo
 
       - name: Exibir resultado
         if: always()
         run: sf org display --target-org prod-org
+
+      - name: Upload deploy artifact
+        if: always() && hashFiles('deploy-result.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: deploy-prod-${{ github.run_id }}
+          path: deploy-result.json
+          retention-days: 30

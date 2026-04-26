@@ -68,6 +68,9 @@ que não devem ser versionados), remove do package.xml antes de continuar.
 > Se o time usa picklists customizadas em campos standard (ex: tradução
 > custom de `Industry`), **adicione `StandardValueSet` com members antes
 > do retrieve** — caso contrário o deploy de volta perderá essas traduções.
+>
+> Lista completa de tipos sensíveis e padrões recomendados:
+> [`.claude/references/manifest-wildcard-caveats.md`](../../references/manifest-wildcard-caveats.md)
 
 6. Executa o retrieve completo baseado no manifest gerado:
 ```bash

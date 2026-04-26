@@ -31,6 +31,10 @@ docs/repomix-output.*
 *.meta.xml~
 *.orig
 
+# Backups gerados por scripts (ex: mcp-switch-target.mjs cria mcp.json.bak)
+*.bak
+.claude/mcp.json.bak
+
 # IDE / editores
 .antigravity/
 .idea/

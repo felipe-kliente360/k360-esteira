@@ -13,6 +13,8 @@
     "scan:apex": "sf scanner run --target force-app --severity-threshold 3",
     "catalog:gen": "node scripts/generate-command-catalog.mjs",
     "test:scripts": "node --test scripts/__tests__/*.test.mjs",
+    "coverage:gate": "node scripts/coverage-gate.mjs",
+    "mcp:switch": "node scripts/mcp-switch-target.mjs",
     "prepare": "husky || true"
   },
   "devDependencies": {

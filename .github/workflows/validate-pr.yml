@@ -191,6 +191,9 @@ jobs:
             --json \
             --verbose | tee deploy-result.json
 
+      # IMPORTANTE: ao apagar as classes Exemplo* do projeto,
+      # remover --ignore Exemplo do comando abaixo (mesmo em
+      # deploy-staging.yml e deploy-prod.yml).
       - name: Coverage Gate (>=85% por classe)
         if: always() && hashFiles('deploy-result.json') != ''
         run: node scripts/coverage-gate.mjs deploy-result.json --min 85 --ignore Exemplo

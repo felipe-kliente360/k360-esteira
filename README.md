@@ -158,6 +158,7 @@ meu-projeto/
 │   │   ├── authoring-skills.md     ← guia: criar nova skill
 │   │   ├── permissions-model.md    ← precedência settings.json vs allowed-tools
 │   │   ├── multi-org-mcp.md        ← adicionar segundo MCP server (sandbox/scratch)
+│   │   ├── manifest-wildcard-caveats.md ← tipos que `*` em package.xml não cobre (StandardValueSet, etc.)
 │   │   └── communication-style.md  ← compartilhado entre CLAUDE.md e AGENTS.md
 │   ├── mcp.json                 ← configuração MCP (Salesforce DX)
 │   └── settings.json            ← permissions, hooks (SessionStart) do Claude Code

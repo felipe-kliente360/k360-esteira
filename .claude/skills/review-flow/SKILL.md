@@ -1,6 +1,6 @@
 ---
 name: review-flow
-description: Flow code review (bulkification, conflitos com triggers/PB, recursão, error handling, naming). Use when user asks to review Flow, edits files in force-app/main/default/flows/**, mentions "Flow" + "review/revisar/verificar", or before opening PR with Flow changes.
+description: Salesforce Flow XML code review — bulkification (DML em loop), conflitos com triggers Apex/Process Builder, recursao, error handling (Fault Path), naming conventions. TRIGGER quando usuario edita force-app/main/default/flows/**/*.flow-meta.xml, OU pede explicitamente "review/revisar/verificar/audita Flow XML", OU pre-PR com mudancas em arquivos .flow-meta.xml. NAO disparar para mencao casual a "fluxo de trabalho", "flow de processo", ou conceitos de Flow Builder em outros contextos.
 allowed-tools: Read, Bash, Edit
 ---
 

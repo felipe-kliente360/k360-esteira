@@ -1,71 +1,65 @@
 <template>
-    <article
-        class="slds-card"
-        role="region"
-        aria-label={titulo}
-    >
-        <div class="slds-card__header slds-grid">
-            <header class="slds-media slds-media_center slds-has-flexi-truncate">
-                <div class="slds-media__figure">
-                    <lightning-icon icon-name="standard:account" size="small"></lightning-icon>
-                </div>
-                <div class="slds-media__body">
-                    <h2 class="slds-card__header-title">
-                        <span class="slds-truncate" title={titulo}>{titulo}</span>
-                    </h2>
-                </div>
-                <div class="slds-no-flex">
-                    <lightning-button-icon
-                        icon-name="utility:refresh"
-                        alternative-text="Atualizar lista"
-                        title="Atualizar"
-                        onclick={handleRefresh}
-                        disabled={carregando}
-                    ></lightning-button-icon>
-                </div>
-            </header>
+  <article class="slds-card" role="region" aria-label={titulo}>
+    <div class="slds-card__header slds-grid">
+      <header class="slds-media slds-media_center slds-has-flexi-truncate">
+        <div class="slds-media__figure">
+          <lightning-icon icon-name="standard:account" size="small"></lightning-icon>
         </div>
-
-        <div class="slds-card__body slds-card__body_inner">
-            <template lwc:if={carregando}>
-                <div class="slds-is-relative slds-p-vertical_large" aria-busy="true">
-                    <lightning-spinner alternative-text="Carregando accounts"></lightning-spinner>
-                </div>
-            </template>
-
-            <template lwc:elseif={erro}>
-                <div class="slds-notify slds-notify_alert slds-alert_error" role="alert">
-                    <span class="slds-assistive-text">Erro</span>
-                    <h2>{erro}</h2>
-                </div>
-            </template>
-
-            <template lwc:elseif={vazio}>
-                <div class="slds-illustration slds-illustration_small slds-text-align_center">
-                    <p class="slds-text-body_regular">Nenhuma account encontrada.</p>
-                </div>
-            </template>
-
-            <template lwc:elseif={temDados}>
-                <ul class="slds-has-dividers_bottom-space">
-                    <template for:each={accounts} for:item="acc">
-                        <li key={acc.Id} class="slds-item">
-                            <button
-                                type="button"
-                                class="slds-button slds-button_reset slds-text-link_reset slds-grid slds-grid_vertical-align-center slds-wrap"
-                                data-id={acc.Id}
-                                onclick={handleSelect}
-                                aria-label={acc.Name}
-                            >
-                                <span class="slds-truncate slds-col_padded">{acc.Name}</span>
-                                <span class="slds-text-color_weak slds-text-body_small">
-                                    {acc.Industry}
-                                </span>
-                            </button>
-                        </li>
-                    </template>
-                </ul>
-            </template>
+        <div class="slds-media__body">
+          <h2 class="slds-card__header-title">
+            <span class="slds-truncate" title={titulo}>{titulo}</span>
+          </h2>
         </div>
-    </article>
+        <div class="slds-no-flex">
+          <lightning-button-icon
+            icon-name="utility:refresh"
+            alternative-text="Atualizar lista"
+            title="Atualizar"
+            onclick={handleRefresh}
+            disabled={carregando}
+          ></lightning-button-icon>
+        </div>
+      </header>
+    </div>
+
+    <div class="slds-card__body slds-card__body_inner">
+      <template lwc:if={carregando}>
+        <div class="slds-is-relative slds-p-vertical_large" aria-busy="true">
+          <lightning-spinner alternative-text="Carregando accounts"></lightning-spinner>
+        </div>
+      </template>
+
+      <template lwc:elseif={erro}>
+        <div class="slds-notify slds-notify_alert slds-alert_error" role="alert">
+          <span class="slds-assistive-text">Erro</span>
+          <h2>{erro}</h2>
+        </div>
+      </template>
+
+      <template lwc:elseif={vazio}>
+        <div class="slds-illustration slds-illustration_small slds-text-align_center">
+          <p class="slds-text-body_regular">Nenhuma account encontrada.</p>
+        </div>
+      </template>
+
+      <template lwc:elseif={temDados}>
+        <ul class="slds-has-dividers_bottom-space">
+          <template for:each={accounts} for:item="acc">
+            <li key={acc.Id} class="slds-item">
+              <button
+                type="button"
+                class="slds-button slds-button_reset slds-text-link_reset slds-grid slds-grid_vertical-align-center slds-wrap"
+                data-id={acc.Id}
+                onclick={handleSelect}
+                aria-label={acc.Name}
+              >
+                <span class="slds-truncate slds-col_padded">{acc.Name}</span>
+                <span class="slds-text-color_weak slds-text-body_small"> {acc.Industry} </span>
+              </button>
+            </li>
+          </template>
+        </ul>
+      </template>
+    </div>
+  </article>
 </template>
