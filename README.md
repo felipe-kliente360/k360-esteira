@@ -1,4 +1,4 @@
-# sf-project-template — Salesforce B2B Project Template
+# sf-project-template — esteira de desenvolvimento Kliente 360
 
 Template completo para projetos Salesforce com Antigravity (ou VS Code),
 Claude Code, GitHub Actions CI/CD e MCP. Inclui comandos prontos,
