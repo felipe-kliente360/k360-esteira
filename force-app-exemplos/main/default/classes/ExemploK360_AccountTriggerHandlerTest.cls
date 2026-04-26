@@ -1,5 +1,5 @@
 /**
- * ExemploAccountTriggerHandlerTest — testes do trigger handler.
+ * ExemploK360_AccountTriggerHandlerTest — testes do trigger handler.
  *
  * Cenarios obrigatorios (CLAUDE.md):
  *   - Positivo: caso esperado
@@ -9,7 +9,7 @@
  * Cobertura alvo: >=85%.
  */
 @isTest
-private class ExemploAccountTriggerHandlerTest {
+private class ExemploK360_AccountTriggerHandlerTest {
 
     @isTest
     static void normalizaBillingCountryEmInsertSingleton() {
@@ -46,16 +46,16 @@ private class ExemploAccountTriggerHandlerTest {
         insert a;
         Test.stopTest();
 
-        Integer logs = [SELECT COUNT() FROM ExemploIntegracaoLog__c WHERE Account__c = :a.Id];
+        Integer logs = [SELECT COUNT() FROM ExemploK360_IntegracaoLog__c WHERE Account__c = :a.Id];
         System.assertEquals(1, logs, 'Cada account novo deve gerar 1 log.');
     }
 
     @isTest
     static void flagRecursaoBloqueia2aExecucao() {
-        ExemploAccountTriggerHandler.rodando = true;
+        ExemploK360_AccountTriggerHandler.rodando = true;
 
         Test.startTest();
-        new ExemploAccountTriggerHandler().run();
+        new ExemploK360_AccountTriggerHandler().run();
         Test.stopTest();
 
         // Sem exception e sem efeito colateral — flag impediu execucao
@@ -65,7 +65,7 @@ private class ExemploAccountTriggerHandlerTest {
     @isTest
     static void naoFazNadaForaDeContextoTrigger() {
         Test.startTest();
-        new ExemploAccountTriggerHandler().run();
+        new ExemploK360_AccountTriggerHandler().run();
         Test.stopTest();
         // Trigger.isExecuting = false fora de trigger — handler retorna no-op
         System.assert(true, 'Handler chamado fora de trigger nao deve lancar exception.');
@@ -74,20 +74,20 @@ private class ExemploAccountTriggerHandlerTest {
     @isTest
     static void normalizarPaisAceitaListaVazia() {
         Test.startTest();
-        ExemploAccountService.normalizarPais(new List<Account>());
-        ExemploAccountService.normalizarPais(null);
+        ExemploK360_AccountService.normalizarPais(new List<Account>());
+        ExemploK360_AccountService.normalizarPais(null);
         Test.stopTest();
         System.assert(true, 'Listas vazias/null nao devem lancar exception.');
     }
 
     @isTest
     static void criarLogIntegracaoAceitaListaVazia() {
-        Integer antes = [SELECT COUNT() FROM ExemploIntegracaoLog__c];
+        Integer antes = [SELECT COUNT() FROM ExemploK360_IntegracaoLog__c];
         Test.startTest();
-        ExemploAccountService.criarLogIntegracao(new List<Account>());
-        ExemploAccountService.criarLogIntegracao(null);
+        ExemploK360_AccountService.criarLogIntegracao(new List<Account>());
+        ExemploK360_AccountService.criarLogIntegracao(null);
         Test.stopTest();
-        Integer depois = [SELECT COUNT() FROM ExemploIntegracaoLog__c];
+        Integer depois = [SELECT COUNT() FROM ExemploK360_IntegracaoLog__c];
         System.assertEquals(antes, depois, 'Listas vazias/null nao devem criar logs.');
     }
 }

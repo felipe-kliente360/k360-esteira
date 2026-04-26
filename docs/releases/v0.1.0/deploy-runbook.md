@@ -17,10 +17,9 @@ Procedimento operacional do deploy desta release. Seguir em ordem.
 
 ### Dependências externas
 
-- Named Credential `Exemplo_API_NC` criada manualmente em todas as orgs alvo
-  (Setup → Security → Named Credentials → New)
-- Permission Set `PS_ExemploIntegracao` atribuído ao usuário de integração
-  (criar se não existir)
+- Nenhuma — release v0.1.0 contém apenas scaffolding. Componentes `ExemploK360_*`
+  vivem em `force-app-exemplos/` e nao deployam (package directory ignorado pelo
+  `.forceignore`).
 
 ### Janela de deploy sugerida
 
@@ -54,29 +53,16 @@ gh pr create --base main --head staging --title "Release v0.1.0 — prod"
 
 ## Validação pós-deploy
 
-### Smoke tests (executar em ordem)
+### Smoke tests (placeholder — sobrescrever no primeiro release real)
 
-1. **Apex classes ativas:**
-   ```bash
-   sf data query --target-org dev-org \
-     --query "SELECT Name, Status FROM ApexClass WHERE Name LIKE 'Exemplo%'"
-   ```
-
-2. **LWC disponível:** abrir App Builder → Lightning Page → procurar "Exemplo Card"
-
-3. **Custom Object criado:**
-   ```bash
-   sf data query --target-org dev-org \
-     --query "SELECT COUNT() FROM ExemploIntegracaoLog__c"
-   ```
-
-4. **Permission Set atribuído:** Setup → Permission Sets → PS_ExemploIntegracao → Manage Assignments
+Release v0.1.0 nao contem componentes de negocio na org. Os exemplos
+`ExemploK360_*` ficam em `force-app-exemplos/` (ignorado pelo deploy).
+Smoke tests reais entram aqui quando o time entregar o primeiro componente.
 
 ### Métricas a monitorar (24h pós-deploy)
 
 - Volume de erros nos logs Apex (Setup → Apex Jobs → Failed)
-- Logs em `ExemploIntegracaoLog__c` com `Sucesso__c = false`
-- Tempo médio de resposta da API externa (via report custom)
+- Tempo médio de resposta de APIs externas (quando integracoes existirem)
 
 ## Rollback
 

@@ -1,5 +1,5 @@
 /**
- * ExemploAccountService — logica de negocio para Account.
+ * ExemploK360_AccountService — logica de negocio para Account.
  *
  * Padroes obrigatorios:
  *   - Bulkificado: opera em List, nunca em record unico
@@ -8,10 +8,10 @@
  *   - WITH USER_MODE em qualquer SOQL
  *   - DML com AccessLevel.SYSTEM_MODE so em log/auditoria
  *
- * Use como base ao criar service real. Apague junto com Exemplo*
+ * Use como base ao criar service real. Apague junto com ExemploK360_*
  * quando o time tiver componentes reais.
  */
-public with sharing class ExemploAccountService {
+public with sharing class ExemploK360_AccountService {
 
     /**
      * Normaliza campo BillingCountry — exemplo de logica before-save.
@@ -35,9 +35,9 @@ public with sharing class ExemploAccountService {
      */
     public static void criarLogIntegracao(List<Account> accounts) {
         if (accounts == null || accounts.isEmpty()) return;
-        List<ExemploIntegracaoLog__c> logs = new List<ExemploIntegracaoLog__c>();
+        List<ExemploK360_IntegracaoLog__c> logs = new List<ExemploK360_IntegracaoLog__c>();
         for (Account acc : accounts) {
-            logs.add(new ExemploIntegracaoLog__c(
+            logs.add(new ExemploK360_IntegracaoLog__c(
                 Account__c = acc.Id,
                 Sucesso__c = true,
                 DataHora__c = System.now(),

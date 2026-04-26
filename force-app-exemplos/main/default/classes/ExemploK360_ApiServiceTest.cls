@@ -1,5 +1,5 @@
 /**
- * ExemploApiServiceTest — testes do exemplo de integracao REST.
+ * ExemploK360_ApiServiceTest — testes do exemplo de integracao REST.
  *
  * Demonstra padroes obrigatorios para test class de callout:
  *   - HttpCalloutMock para simular respostas HTTP (sucesso, erro, retry)
@@ -10,7 +10,7 @@
  * Cobertura alvo: >=85%. Cenarios: positivo, FATAL, RETRYABLE, bulk, sem id.
  */
 @isTest
-private class ExemploApiServiceTest {
+private class ExemploK360_ApiServiceTest {
 
     @testSetup
     static void setup() {
@@ -50,13 +50,13 @@ private class ExemploApiServiceTest {
         Test.setMock(HttpCalloutMock.class, new MockSucesso());
 
         Test.startTest();
-        String body = ExemploApiService.executarSync(acc.Id);
+        String body = ExemploK360_ApiService.executarSync(acc.Id);
         Test.stopTest();
 
         System.assert(body.contains('ext-123'), 'Body deve conter id externo.');
-        ExemploIntegracaoLog__c log = [
+        ExemploK360_IntegracaoLog__c log = [
             SELECT Sucesso__c, HttpStatus__c
-            FROM ExemploIntegracaoLog__c
+            FROM ExemploK360_IntegracaoLog__c
             WHERE Account__c = :acc.Id
             LIMIT 1
         ];
@@ -72,16 +72,16 @@ private class ExemploApiServiceTest {
         Test.startTest();
         Boolean lancou = false;
         try {
-            ExemploApiService.executarSync(acc.Id);
-        } catch (ExemploApiException e) {
+            ExemploK360_ApiService.executarSync(acc.Id);
+        } catch (ExemploK360_ApiException e) {
             lancou = true;
         }
         Test.stopTest();
 
-        System.assert(lancou, 'Deve lancar ExemploApiException em HTTP 4xx FATAL.');
-        ExemploIntegracaoLog__c log = [
+        System.assert(lancou, 'Deve lancar ExemploK360_ApiException em HTTP 4xx FATAL.');
+        ExemploK360_IntegracaoLog__c log = [
             SELECT Sucesso__c, HttpStatus__c
-            FROM ExemploIntegracaoLog__c
+            FROM ExemploK360_IntegracaoLog__c
             WHERE Account__c = :acc.Id
             LIMIT 1
         ];
@@ -96,22 +96,22 @@ private class ExemploApiServiceTest {
         Test.setMock(HttpCalloutMock.class, new MockSucesso());
 
         Test.startTest();
-        ExemploApiService.enfileirarSincronizacao(ids);
+        ExemploK360_ApiService.enfileirarSincronizacao(ids);
         Test.stopTest();
 
         // 3 accounts, chunk 10 → 1 job só
-        Integer logs = [SELECT COUNT() FROM ExemploIntegracaoLog__c];
+        Integer logs = [SELECT COUNT() FROM ExemploK360_IntegracaoLog__c];
         System.assertEquals(3, logs, 'Cada account no chunk gera 1 log.');
     }
 
     @isTest
     static void enfileirarSincronizacaoComSetVazioNaoLancaErro() {
         Test.startTest();
-        ExemploApiService.enfileirarSincronizacao(new Set<Id>());
-        ExemploApiService.enfileirarSincronizacao(null);
+        ExemploK360_ApiService.enfileirarSincronizacao(new Set<Id>());
+        ExemploK360_ApiService.enfileirarSincronizacao(null);
         Test.stopTest();
 
-        Integer logs = [SELECT COUNT() FROM ExemploIntegracaoLog__c];
+        Integer logs = [SELECT COUNT() FROM ExemploK360_IntegracaoLog__c];
         System.assertEquals(0, logs, 'Set vazio/null nao gera callouts.');
     }
 
@@ -120,7 +120,7 @@ private class ExemploApiServiceTest {
         Test.startTest();
         Boolean lancou = false;
         try {
-            ExemploApiService.sincronizarAccount(null);
+            ExemploK360_ApiService.sincronizarAccount(null);
         } catch (AuraHandledException e) {
             lancou = true;
         }
@@ -130,11 +130,11 @@ private class ExemploApiServiceTest {
 
     @isTest
     static void classifyMapeamentoStatusCorreto() {
-        System.assertEquals(ExemploApiWrappers.ResultStatus.SUCCESS, ExemploApiWrappers.classify(200));
-        System.assertEquals(ExemploApiWrappers.ResultStatus.SUCCESS, ExemploApiWrappers.classify(201));
-        System.assertEquals(ExemploApiWrappers.ResultStatus.RETRYABLE, ExemploApiWrappers.classify(429));
-        System.assertEquals(ExemploApiWrappers.ResultStatus.RETRYABLE, ExemploApiWrappers.classify(503));
-        System.assertEquals(ExemploApiWrappers.ResultStatus.FATAL, ExemploApiWrappers.classify(400));
-        System.assertEquals(ExemploApiWrappers.ResultStatus.FATAL, ExemploApiWrappers.classify(404));
+        System.assertEquals(ExemploK360_ApiWrappers.ResultStatus.SUCCESS, ExemploK360_ApiWrappers.classify(200));
+        System.assertEquals(ExemploK360_ApiWrappers.ResultStatus.SUCCESS, ExemploK360_ApiWrappers.classify(201));
+        System.assertEquals(ExemploK360_ApiWrappers.ResultStatus.RETRYABLE, ExemploK360_ApiWrappers.classify(429));
+        System.assertEquals(ExemploK360_ApiWrappers.ResultStatus.RETRYABLE, ExemploK360_ApiWrappers.classify(503));
+        System.assertEquals(ExemploK360_ApiWrappers.ResultStatus.FATAL, ExemploK360_ApiWrappers.classify(400));
+        System.assertEquals(ExemploK360_ApiWrappers.ResultStatus.FATAL, ExemploK360_ApiWrappers.classify(404));
     }
 }

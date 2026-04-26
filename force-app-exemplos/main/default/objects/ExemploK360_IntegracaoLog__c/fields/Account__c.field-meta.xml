@@ -5,7 +5,7 @@
     <label>Account</label>
     <referenceTo>Account</referenceTo>
     <relationshipLabel>Logs de Integracao</relationshipLabel>
-    <relationshipName>ExemploIntegracaoLogs</relationshipName>
+    <relationshipName>ExemploK360_IntegracaoLogs</relationshipName>
     <required>false</required>
     <type>Lookup</type>
 </CustomField>

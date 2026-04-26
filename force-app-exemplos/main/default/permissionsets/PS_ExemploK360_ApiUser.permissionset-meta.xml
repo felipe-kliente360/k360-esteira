@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
-    <description>Permission Set seed do template — concede acesso ao objeto ExemploIntegracaoLog__c, suas trilhas de auditoria e às classes Apex de exemplo (LWC controller + integração REST). Apague junto com as classes Exemplo* quando o time tiver os componentes reais.</description>
+    <description>Permission Set seed do template — concede acesso ao objeto ExemploK360_IntegracaoLog__c, suas trilhas de auditoria e às classes Apex de exemplo (LWC controller + integração REST). Apague junto com as classes ExemploK360_* quando o time tiver os componentes reais.</description>
     <hasActivationRequired>false</hasActivationRequired>
-    <label>Exemplo API User</label>
+    <label>ExemploK360 API User</label>
     <license>Salesforce</license>
 
     <objectPermissions>
@@ -11,81 +11,81 @@
         <allowEdit>true</allowEdit>
         <allowRead>true</allowRead>
         <modifyAllRecords>false</modifyAllRecords>
-        <object>ExemploIntegracaoLog__c</object>
+        <object>ExemploK360_IntegracaoLog__c</object>
         <viewAllRecords>true</viewAllRecords>
     </objectPermissions>
 
     <fieldPermissions>
         <editable>true</editable>
-        <field>ExemploIntegracaoLog__c.Account__c</field>
+        <field>ExemploK360_IntegracaoLog__c.Account__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>ExemploIntegracaoLog__c.HttpStatus__c</field>
+        <field>ExemploK360_IntegracaoLog__c.HttpStatus__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>ExemploIntegracaoLog__c.Sucesso__c</field>
+        <field>ExemploK360_IntegracaoLog__c.Sucesso__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>ExemploIntegracaoLog__c.DataHora__c</field>
+        <field>ExemploK360_IntegracaoLog__c.DataHora__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>ExemploIntegracaoLog__c.Tentativa__c</field>
+        <field>ExemploK360_IntegracaoLog__c.Tentativa__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>ExemploIntegracaoLog__c.Endpoint__c</field>
+        <field>ExemploK360_IntegracaoLog__c.Endpoint__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>ExemploIntegracaoLog__c.Resposta__c</field>
+        <field>ExemploK360_IntegracaoLog__c.Resposta__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>ExemploIntegracaoLog__c.RequestBody__c</field>
+        <field>ExemploK360_IntegracaoLog__c.RequestBody__c</field>
         <readable>true</readable>
     </fieldPermissions>
 
     <classAccesses>
-        <apexClass>ExemploCardController</apexClass>
+        <apexClass>ExemploK360_CardController</apexClass>
         <enabled>true</enabled>
     </classAccesses>
     <classAccesses>
-        <apexClass>ExemploApiHttpService</apexClass>
+        <apexClass>ExemploK360_ApiHttpService</apexClass>
         <enabled>true</enabled>
     </classAccesses>
     <classAccesses>
-        <apexClass>ExemploApiWrappers</apexClass>
+        <apexClass>ExemploK360_ApiWrappers</apexClass>
         <enabled>true</enabled>
     </classAccesses>
     <classAccesses>
-        <apexClass>ExemploApiService</apexClass>
+        <apexClass>ExemploK360_ApiService</apexClass>
         <enabled>true</enabled>
     </classAccesses>
     <classAccesses>
-        <apexClass>ExemploApiQueueable</apexClass>
+        <apexClass>ExemploK360_ApiQueueable</apexClass>
         <enabled>true</enabled>
     </classAccesses>
     <classAccesses>
-        <apexClass>ExemploApiException</apexClass>
+        <apexClass>ExemploK360_ApiException</apexClass>
         <enabled>true</enabled>
     </classAccesses>
     <classAccesses>
-        <apexClass>ExemploAccountTriggerHandler</apexClass>
+        <apexClass>ExemploK360_AccountTriggerHandler</apexClass>
         <enabled>true</enabled>
     </classAccesses>
     <classAccesses>
-        <apexClass>ExemploAccountService</apexClass>
+        <apexClass>ExemploK360_AccountService</apexClass>
         <enabled>true</enabled>
     </classAccesses>
 </PermissionSet>

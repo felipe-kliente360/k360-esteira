@@ -1,5 +1,5 @@
 /**
- * ExemploApiQueueable — Camada 4 de 5 (async + retry).
+ * ExemploK360_ApiQueueable — Camada 4 de 5 (async + retry).
  *
  * Chunk size 10 — respeita limite de 100 callouts/transacao com folga.
  * Retry com backoff exponencial: tentativa 1, 2, 3 (max 3).
@@ -8,14 +8,14 @@
  * Encadeamento: ao final, se ha records faltando ou retries pendentes,
  * enfileira proximo job.
  */
-public with sharing class ExemploApiQueueable implements Queueable, Database.AllowsCallouts {
+public with sharing class ExemploK360_ApiQueueable implements Queueable, Database.AllowsCallouts {
     @TestVisible
     private static final Integer MAX_TENTATIVAS = 3;
 
     private final Set<Id> accountIds;
     private final Integer tentativaAtual;
 
-    public ExemploApiQueueable(Set<Id> accountIds, Integer tentativaAtual) {
+    public ExemploK360_ApiQueueable(Set<Id> accountIds, Integer tentativaAtual) {
         this.accountIds = accountIds == null ? new Set<Id>() : accountIds;
         this.tentativaAtual = tentativaAtual == null ? 1 : tentativaAtual;
     }
@@ -27,27 +27,27 @@ public with sharing class ExemploApiQueueable implements Queueable, Database.All
 
         for (Id accountId : accountIds) {
             try {
-                ExemploApiService.executarSync(accountId);
-            } catch (ExemploApiException e) {
+                ExemploK360_ApiService.executarSync(accountId);
+            } catch (ExemploK360_ApiException e) {
                 if (deveRetentar(e) && tentativaAtual < MAX_TENTATIVAS) {
                     paraRetry.add(accountId);
                 }
             } catch (Exception e) {
                 // erro inesperado: log ja foi registrado, nao tenta de novo
-                System.debug(LoggingLevel.ERROR, 'ExemploApiQueueable falhou em ' + accountId + ': ' + e.getMessage());
+                System.debug(LoggingLevel.ERROR, 'ExemploK360_ApiQueueable falhou em ' + accountId + ': ' + e.getMessage());
             }
         }
 
         if (!paraRetry.isEmpty() && !Test.isRunningTest()) {
-            System.enqueueJob(new ExemploApiQueueable(paraRetry, tentativaAtual + 1));
+            System.enqueueJob(new ExemploK360_ApiQueueable(paraRetry, tentativaAtual + 1));
         }
     }
 
     /**
      * Heuristica simples — em producao real, classificar pelo HTTP status
-     * via ExemploApiWrappers.classify antes de jogar exception.
+     * via ExemploK360_ApiWrappers.classify antes de jogar exception.
      */
-    private static Boolean deveRetentar(ExemploApiException e) {
+    private static Boolean deveRetentar(ExemploK360_ApiException e) {
         String msg = e.getMessage() == null ? '' : e.getMessage();
         return msg.contains('HTTP 5') || msg.contains('HTTP 429') || msg.contains('HTTP 408');
     }

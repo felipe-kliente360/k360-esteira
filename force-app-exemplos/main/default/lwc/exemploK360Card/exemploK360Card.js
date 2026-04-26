@@ -1,10 +1,10 @@
 import { LightningElement, api, wire } from 'lwc';
 import { refreshApex } from '@salesforce/apex';
 import { ShowToastEvent } from 'lightning/platformShowToastEvent';
-import listarAccountsRecentes from '@salesforce/apex/ExemploCardController.listarAccountsRecentes';
+import listarAccountsRecentes from '@salesforce/apex/ExemploK360_CardController.listarAccountsRecentes';
 
 /**
- * exemploCard — componente seed do template.
+ * exemploK360Card — componente seed do template.
  *
  * Demonstra padroes obrigatorios:
  *   - @wire com cacheable=true (controller method)
@@ -17,7 +17,7 @@ import listarAccountsRecentes from '@salesforce/apex/ExemploCardController.lista
  * Use como base ao criar novo LWC. Apague depois do primeiro
  * componente real do projeto se nao precisar mais de referencia.
  */
-export default class ExemploCard extends LightningElement {
+export default class ExemploK360Card extends LightningElement {
   @api titulo = 'Accounts recentes';
   @api limite = 5;
 

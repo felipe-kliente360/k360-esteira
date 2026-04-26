@@ -1,5 +1,5 @@
 /**
- * ExemploApiService — Camada 3 de 5 (orquestracao).
+ * ExemploK360_ApiService — Camada 3 de 5 (orquestracao).
  *
  * Decide:
  *   - Qual record processar (query com WITH USER_MODE)
@@ -12,10 +12,10 @@
  * Padroes:
  *   - SOQL fora de loop, com WITH USER_MODE
  *   - Sem DML em loop
- *   - Logs persistentes (ExemploIntegracaoLog__c) — registro forense de toda chamada
- *   - Excecoes ExemploApiException nao engolidas em silencio
+ *   - Logs persistentes (ExemploK360_IntegracaoLog__c) — registro forense de toda chamada
+ *   - Excecoes ExemploK360_ApiException nao engolidas em silencio
  */
-public with sharing class ExemploApiService {
+public with sharing class ExemploK360_ApiService {
 
     /**
      * Entrypoint @AuraEnabled — chamado por LWC (botao "Sincronizar").
@@ -45,7 +45,7 @@ public with sharing class ExemploApiService {
             Integer fim = Math.min(i + chunkSize, lista.size());
             Set<Id> chunk = new Set<Id>();
             for (Integer j = i; j < fim; j++) chunk.add(lista[j]);
-            System.enqueueJob(new ExemploApiQueueable(chunk, 1));
+            System.enqueueJob(new ExemploK360_ApiQueueable(chunk, 1));
         }
     }
 
@@ -60,13 +60,13 @@ public with sharing class ExemploApiService {
             WITH USER_MODE
             LIMIT 1
         ];
-        ExemploApiWrappers.AccountRequest req = ExemploApiWrappers.AccountRequest.fromAccount(acc);
+        ExemploK360_ApiWrappers.AccountRequest req = ExemploK360_ApiWrappers.AccountRequest.fromAccount(acc);
         String requestJson = req.toJson();
-        HttpResponse resp = ExemploApiHttpService.post('/v1/accounts', requestJson);
-        ExemploApiWrappers.ResultStatus status = ExemploApiWrappers.classify(resp.getStatusCode());
+        HttpResponse resp = ExemploK360_ApiHttpService.post('/v1/accounts', requestJson);
+        ExemploK360_ApiWrappers.ResultStatus status = ExemploK360_ApiWrappers.classify(resp.getStatusCode());
         registrarLog(accountId, requestJson, resp, status, 1);
-        if (status == ExemploApiWrappers.ResultStatus.FATAL) {
-            throw new ExemploApiException('API rejeitou (HTTP ' + resp.getStatusCode() + '): ' + resp.getBody());
+        if (status == ExemploK360_ApiWrappers.ResultStatus.FATAL) {
+            throw new ExemploK360_ApiException('API rejeitou (HTTP ' + resp.getStatusCode() + '): ' + resp.getBody());
         }
         return resp.getBody();
     }
@@ -79,17 +79,17 @@ public with sharing class ExemploApiService {
         Id accountId,
         String requestBody,
         HttpResponse resp,
-        ExemploApiWrappers.ResultStatus status,
+        ExemploK360_ApiWrappers.ResultStatus status,
         Integer tentativa
     ) {
         String body = resp == null ? '' : (resp.getBody() == null ? '' : resp.getBody());
         if (body.length() > 32000) body = body.substring(0, 32000);
         String reqBody = requestBody == null ? '' : requestBody;
         if (reqBody.length() > 32000) reqBody = reqBody.substring(0, 32000);
-        ExemploIntegracaoLog__c log = new ExemploIntegracaoLog__c(
+        ExemploK360_IntegracaoLog__c log = new ExemploK360_IntegracaoLog__c(
             Account__c = accountId,
             HttpStatus__c = resp == null ? null : resp.getStatusCode(),
-            Sucesso__c = (status == ExemploApiWrappers.ResultStatus.SUCCESS),
+            Sucesso__c = (status == ExemploK360_ApiWrappers.ResultStatus.SUCCESS),
             DataHora__c = System.now(),
             Tentativa__c = tentativa,
             Endpoint__c = '/v1/accounts',

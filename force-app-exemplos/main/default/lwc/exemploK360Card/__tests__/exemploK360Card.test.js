@@ -1,5 +1,5 @@
 import { createElement } from '@lwc/engine-dom';
-import ExemploCard from 'c/exemploCard';
+import ExemploK360Card from 'c/exemploK360Card';
 
 const mockAccounts = [
   { Id: '001000000000001', Name: 'Empresa Alpha', Industry: 'Technology' },
@@ -9,7 +9,7 @@ const mockAccounts = [
 const mockAccountsAdapter = jest.fn();
 
 jest.mock(
-  '@salesforce/apex/ExemploCardController.listarAccountsRecentes',
+  '@salesforce/apex/ExemploK360_CardController.listarAccountsRecentes',
   () => {
     const { createApexTestWireAdapter } = require('@salesforce/sfdx-lwc-jest');
     const adapter = createApexTestWireAdapter(mockAccountsAdapter);
@@ -18,13 +18,13 @@ jest.mock(
   { virtual: true }
 );
 
-const listarAccountsRecentes = require('@salesforce/apex/ExemploCardController.listarAccountsRecentes').default;
+const listarAccountsRecentes = require('@salesforce/apex/ExemploK360_CardController.listarAccountsRecentes').default;
 
 function flushPromises() {
   return new Promise((resolve) => setTimeout(resolve, 0));
 }
 
-describe('c-exemplo-card', () => {
+describe('c-exemplo-k360-card', () => {
   afterEach(() => {
     while (document.body.firstChild) {
       document.body.removeChild(document.body.firstChild);
@@ -33,14 +33,14 @@ describe('c-exemplo-card', () => {
   });
 
   it('renderiza titulo padrao', () => {
-    const el = createElement('c-exemplo-card', { is: ExemploCard });
+    const el = createElement('c-exemplo-k360-card', { is: ExemploK360Card });
     document.body.appendChild(el);
     const titulo = el.shadowRoot.querySelector('.slds-card__header-title span');
     expect(titulo.textContent).toBe('Accounts recentes');
   });
 
   it('aceita titulo via @api', () => {
-    const el = createElement('c-exemplo-card', { is: ExemploCard });
+    const el = createElement('c-exemplo-k360-card', { is: ExemploK360Card });
     el.titulo = 'Contratos abertos';
     document.body.appendChild(el);
     const titulo = el.shadowRoot.querySelector('.slds-card__header-title span');
@@ -48,14 +48,14 @@ describe('c-exemplo-card', () => {
   });
 
   it('mostra spinner em estado loading inicial', () => {
-    const el = createElement('c-exemplo-card', { is: ExemploCard });
+    const el = createElement('c-exemplo-k360-card', { is: ExemploK360Card });
     document.body.appendChild(el);
     const spinner = el.shadowRoot.querySelector('lightning-spinner');
     expect(spinner).not.toBeNull();
   });
 
   it('renderiza lista quando @wire emite dados', async () => {
-    const el = createElement('c-exemplo-card', { is: ExemploCard });
+    const el = createElement('c-exemplo-k360-card', { is: ExemploK360Card });
     document.body.appendChild(el);
 
     listarAccountsRecentes.emit(mockAccounts);
@@ -67,7 +67,7 @@ describe('c-exemplo-card', () => {
   });
 
   it('exibe mensagem de erro quando @wire emite erro', async () => {
-    const el = createElement('c-exemplo-card', { is: ExemploCard });
+    const el = createElement('c-exemplo-k360-card', { is: ExemploK360Card });
     document.body.appendChild(el);
 
     listarAccountsRecentes.error({ body: { message: 'Falha simulada' } });
@@ -79,7 +79,7 @@ describe('c-exemplo-card', () => {
   });
 
   it('exibe estado vazio quando @wire emite array vazio', async () => {
-    const el = createElement('c-exemplo-card', { is: ExemploCard });
+    const el = createElement('c-exemplo-k360-card', { is: ExemploK360Card });
     document.body.appendChild(el);
 
     listarAccountsRecentes.emit([]);
@@ -91,7 +91,7 @@ describe('c-exemplo-card', () => {
   });
 
   it('dispara CustomEvent account-selected ao clicar em item', async () => {
-    const el = createElement('c-exemplo-card', { is: ExemploCard });
+    const el = createElement('c-exemplo-k360-card', { is: ExemploK360Card });
     const handler = jest.fn();
     el.addEventListener('account-selected', handler);
     document.body.appendChild(el);

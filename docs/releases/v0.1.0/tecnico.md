@@ -26,23 +26,23 @@ pipelines CI/CD e exemplos de referência.
 | Classe | Tipo | Cobertura | Observação |
 |--------|------|-----------|------------|
 | `TestDataFactory` | Factory de testes | n/a | Seed reutilizável |
-| `ExemploCardController` | Controller LWC | 100% | EXEMPLO — apagar quando substituído |
-| `ExemploApiHttpService` | Integration HTTP layer | 100% via mock | EXEMPLO — apagar quando substituído |
-| `ExemploApiWrappers` | DTOs | 100% | EXEMPLO — apagar quando substituído |
-| `ExemploApiService` | Integration orchestration | >85% | EXEMPLO — apagar quando substituído |
-| `ExemploApiQueueable` | Async wrapper | >85% | EXEMPLO — apagar quando substituído |
+| `ExemploK360_CardController` | Controller LWC | 100% | REFERENCIA — force-app-exemplos/ (nao deploya) |
+| `ExemploK360_ApiHttpService` | Integration HTTP layer | 100% via mock | REFERENCIA — force-app-exemplos/ (nao deploya) |
+| `ExemploK360_ApiWrappers` | DTOs | 100% | REFERENCIA — force-app-exemplos/ (nao deploya) |
+| `ExemploK360_ApiService` | Integration orchestration | >85% | REFERENCIA — force-app-exemplos/ (nao deploya) |
+| `ExemploK360_ApiQueueable` | Async wrapper | >85% | REFERENCIA — force-app-exemplos/ (nao deploya) |
 
 ### LWC Components
 
 | Componente | Targets | Observação |
 |------------|---------|------------|
-| `c-exemplo-card` | AppPage, RecordPage, HomePage | EXEMPLO — apagar quando substituído |
+| `c-exemplo-card` | AppPage, RecordPage, HomePage | REFERENCIA — force-app-exemplos/ (nao deploya) |
 
 ### Custom Objects
 
 | Objeto | Campos | Observação |
 |--------|--------|------------|
-| `ExemploIntegracaoLog__c` | 7 (Account, HttpStatus, Sucesso, DataHora, Tentativa, Endpoint, Resposta) | EXEMPLO — log da integração de exemplo |
+| `ExemploK360_IntegracaoLog__c` | 7 (Account, HttpStatus, Sucesso, DataHora, Tentativa, Endpoint, Resposta) | REFERENCIA — log da integracao de exemplo (nao deploya) |
 
 ### Configuração de plataforma
 
@@ -58,7 +58,7 @@ Nenhuma — primeira versão.
 
 ## Dependências externas
 
-- Named Credential `Exemplo_API_NC` (precisa ser criada manualmente no setup
+- Named Credential `ExemploK360_API_NC` (precisa ser criada manualmente no setup
   da org antes de testar a integração de exemplo)
 - Salesforce CLI >= 2.x
 - Node.js >= 20
@@ -74,14 +74,13 @@ Nenhum — sem dados em scaffold.
 
 ## Riscos conhecidos
 
-- Classes `Exemplo*` ficam ativas até o time apagar — risco de polução visual
-  no Setup. Mitigação: apagar via destructiveChanges após primeiro componente real.
-- Named Credential ausente faz callouts da integração exemplo falharem em
-  runtime (deploy passa). Documentado em `force-app/main/default/classes/EXEMPLOS-README.md`.
+- Componentes `ExemploK360_*` vivem em `force-app-exemplos/` (package directory
+  separado, listado no `.forceignore`) — nunca deployam. Risco zero de polução
+  na org alvo.
 
 ## Próximos passos
 
-1. Substituir TODOS os componentes `Exemplo*` por componentes reais do projeto
-2. Apagar `force-app/main/default/classes/EXEMPLOS-README.md`
+1. Adicionar componentes reais em `force-app/main/default/`
+2. Manter `force-app-exemplos/` como referencia viva — nao apagar
 3. Executar `/project:setup/retrieve-org` para sincronizar com a org real
 4. Atualizar este `tecnico.md` na próxima release com o conteúdo entregue

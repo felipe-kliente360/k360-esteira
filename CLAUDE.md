@@ -60,6 +60,14 @@ Nunca deploy direto para prod-org. Nunca deploy manual em producao.
 
 ---
 
+## Estrutura de pacotes
+- `force-app/` — codigo real do projeto (deploya na org)
+- `force-app-exemplos/` — referencia permanente (prefixo `ExemploK360_*`,
+  ignorado pelo `.forceignore`, NUNCA deploya). Veja
+  `force-app-exemplos/main/default/classes/EXEMPLOS-README.md`
+
+---
+
 ## Git
 - Branches: main / staging / develop / feature/* / fix/* / hotfix/*
 - Conventional Commits em ingles

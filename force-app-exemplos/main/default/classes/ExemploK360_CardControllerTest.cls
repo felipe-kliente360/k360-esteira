@@ -1,5 +1,5 @@
 @isTest
-private class ExemploCardControllerTest {
+private class ExemploK360_CardControllerTest {
     @testSetup
     static void setup() {
         TestDataFactory.criarAccounts(10, true);
@@ -8,7 +8,7 @@ private class ExemploCardControllerTest {
     @isTest
     static void retornaAccountsLimitadasPorParametro() {
         Test.startTest();
-        List<Account> resultado = ExemploCardController.listarAccountsRecentes(3);
+        List<Account> resultado = ExemploK360_CardController.listarAccountsRecentes(3);
         Test.stopTest();
 
         System.assertEquals(3, resultado.size(), 'Deve respeitar o limite passado.');
@@ -17,7 +17,7 @@ private class ExemploCardControllerTest {
     @isTest
     static void aplicaLimitePadraoQuandoNull() {
         Test.startTest();
-        List<Account> resultado = ExemploCardController.listarAccountsRecentes(null);
+        List<Account> resultado = ExemploK360_CardController.listarAccountsRecentes(null);
         Test.stopTest();
 
         System.assertEquals(5, resultado.size(), 'Limite default deve ser 5.');
@@ -26,7 +26,7 @@ private class ExemploCardControllerTest {
     @isTest
     static void aplicaLimiteMaximoQuandoExcedido() {
         Test.startTest();
-        List<Account> resultado = ExemploCardController.listarAccountsRecentes(9999);
+        List<Account> resultado = ExemploK360_CardController.listarAccountsRecentes(9999);
         Test.stopTest();
 
         System.assert(resultado.size() <= 50, 'Nao deve exceder o limite maximo de 50.');
@@ -35,8 +35,8 @@ private class ExemploCardControllerTest {
     @isTest
     static void aplicaLimitePadraoQuandoZeroOuNegativo() {
         Test.startTest();
-        List<Account> r0 = ExemploCardController.listarAccountsRecentes(0);
-        List<Account> rNeg = ExemploCardController.listarAccountsRecentes(-5);
+        List<Account> r0 = ExemploK360_CardController.listarAccountsRecentes(0);
+        List<Account> rNeg = ExemploK360_CardController.listarAccountsRecentes(-5);
         Test.stopTest();
 
         System.assertEquals(5, r0.size(), 'Zero deve cair no default.');

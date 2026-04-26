@@ -1,5 +1,5 @@
 /**
- * ExemploCardController — controller seed do componente c-exemploCard.
+ * ExemploK360_CardController — controller seed do componente c-exemploK360Card.
  *
  * Padrao demonstrado:
  *   - @AuraEnabled(cacheable=true) → habilita @wire e cache no client
@@ -11,7 +11,7 @@
  * Use como base ao criar novo controller de LWC. Substitua pelo controller
  * real do projeto e apague este quando nao precisar mais de referencia.
  */
-public with sharing class ExemploCardController {
+public with sharing class ExemploK360_CardController {
     private static final Integer LIMITE_MAXIMO = 50;
 
     @AuraEnabled(cacheable=true)

@@ -1,5 +1,5 @@
 /**
- * ExemploApiWrappers — Camada 2 de 5 (DTOs request/response).
+ * ExemploK360_ApiWrappers — Camada 2 de 5 (DTOs request/response).
  *
  * Wrappers sao objetos serializaveis que casam com o contrato JSON da API.
  * Mantenha-os passivos — sem logica de negocio. Conversao SF↔API fica
@@ -10,7 +10,7 @@
  *   - Conversao centralizada (nao duplicar no Service)
  *   - Codigos de status mapeados em metodos puros
  */
-public class ExemploApiWrappers {
+public class ExemploK360_ApiWrappers {
 
     public class AccountRequest {
         public String externalId;

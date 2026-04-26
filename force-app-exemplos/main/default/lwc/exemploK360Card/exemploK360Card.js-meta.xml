@@ -2,7 +2,7 @@
 <LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>64.0</apiVersion>
     <isExposed>true</isExposed>
-    <masterLabel>Exemplo Card</masterLabel>
+    <masterLabel>ExemploK360 Card</masterLabel>
     <description>Componente seed do template — demonstra estados loading/error/empty/populated e padroes SLDS. Substitua ou apague apos primeiro LWC real.</description>
     <targets>
         <target>lightning__AppPage</target>

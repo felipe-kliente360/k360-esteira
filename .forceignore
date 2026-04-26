@@ -43,6 +43,9 @@ yarn.lock
 manifest/
 scripts/
 
+# Exemplos seed do template (nunca deployam, ficam como referencia permanente)
+force-app-exemplos/
+
 # Coverage / logs / tmp
 coverage/
 logs/
