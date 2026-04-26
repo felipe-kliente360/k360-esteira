@@ -70,7 +70,7 @@ Nunca deploy direto para prod-org. Nunca deploy manual em producao.
 
 ## Comandos Disponiveis
 
-Catalogo completo dos 49 comandos esta no `README.md` (gerado a partir
+Catalogo completo dos 50 comandos esta no `README.md` (gerado a partir
 do frontmatter dos arquivos em `.claude/commands/`).
 
 Para listar com descricao no terminal, use `/help`. Para regenerar
@@ -84,7 +84,7 @@ node scripts/generate-command-catalog.mjs
 
 ## Skills Auto-Invocaveis
 
-Alem dos commands explicitos, o template inclui **13 skills** em `.claude/skills/<nome>/SKILL.md`.
+Alem dos commands explicitos, o template inclui **15 skills** em `.claude/skills/<nome>/SKILL.md`.
 Skills sao invocadas **automaticamente** pelo Claude quando o contexto da conversa
 casa com a `description` do frontmatter — usuario nao precisa lembrar de slash command.
 
@@ -94,6 +94,8 @@ Skills disponiveis:
 |-------|---------------------------|
 | `review-apex` | Edicao/revisao de `.cls` ou `.trigger`, pre-PR Apex |
 | `review-lwc` | Edicao em `force-app/main/default/lwc/**`, pre-PR LWC |
+| `review-flow` | Edicao em `force-app/main/default/flows/**`, pre-PR Flow |
+| `review-data-model` | Edicao em `force-app/main/default/objects/**`, pre-PR schema |
 | `review-security` | Mencao a "seguranca", "FLS", "OWD", "LGPD", edicao Profile/PS |
 | `test-plan` | "Quais cenarios testar?", antes de gerar test class |
 | `test-generate` | "Cria teste para X", Apex novo sem `*Test.cls` |

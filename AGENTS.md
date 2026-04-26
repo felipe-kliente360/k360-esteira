@@ -1,64 +1,62 @@
 # Regras do Projeto — Antigravity Agents
 
-Lido automaticamente pelo Google Antigravity e seus agentes.
-Para regras do Claude Code no terminal, veja CLAUDE.md.
+Lido automaticamente pelo Google Antigravity e seus agentes nativos.
 
-## IDE
-Google Antigravity — agent-first. Claude Code no terminal (Cmd+`/Ctrl+`).
-Manager View (Cmd+E/Ctrl+E) para agentes paralelos.
+## Source of truth
 
-## Regras para Agentes
+**`CLAUDE.md` = fonte unica de padroes e regras do projeto** (orgs, branches,
+API names, arquitetura Apex, MCP, testes, communication style).
 
-PODEM: editar Apex/LWC/XML, rodar sf CLI, git, consultar dev-org via MCP.
-
-Skills de diagnóstico e contexto:
-- /project:setup/empresa-contexto — coleta contexto e prioridades da empresa
-- /project:setup/org-metadata — retrieve completo + empacotamento com Repomix
-- /project:analyze/org-diagnostico — análise cruzada de metadados + negócio → 3 documentos
-- /project:run/org-diagnostico — orquestra as 3 etapas acima em sequência
-
-Skills de design (usar antes de codar):
-- /project:design/lwc — mockup visual SLDS
-- /project:design/data-model — modelagem de objetos
-- /project:design/flow — planejamento de Flows
-- /project:design/permissions — arquitetura de permissões
-- /project:design/rest-integration — arquitetura de integração REST
-
-Skills de qualidade (usar antes do PR):
-- /project:review/apex — code review Apex
-- /project:review/lwc — code review LWC
-- /project:review/security — auditoria de segurança
-
-Skills de testes:
-- /project:test/plan — plano de cenários
-- /project:test/generate — gera classes de teste
-- /project:test/data-factory — TestDataFactory
-
-NÃO DEVEM: deploy direto em prod-org, commitar em main/staging/develop
-diretamente, DML via MCP sem confirmação, modificar workflows sem aprovação.
-
-## Fluxo de Branches
-feature/* → develop → staging → main
-
-## Padrões
-- Apex: PascalCase, trigger handler, 85% cobertura
-- LWC: camelCase, SLDS
-- Commits: Conventional Commits em inglês
-- Comentários: português
-
-## Manager View — Agentes Paralelos
-Para tasks independentes use Cmd+E / Ctrl+E:
-- Agente 1: LWC component
-- Agente 2: Apex Controller
-- Agente 3: Testes unitários
-Revisar artifacts de cada agente antes de fazer merge do trabalho.
+Este arquivo (`AGENTS.md`) cobre apenas o **delta** especifico do Antigravity
+— Manager View, paralelismo, restricoes de agente. Tudo que nao esta aqui,
+consulte `CLAUDE.md`.
 
 ---
 
-## Communication Style
+## IDE — Antigravity
 
-Caveman mode ativo em toda resposta. Regra completa em
-`.claude/references/communication-style.md`.
+Agent-first. Claude Code roda no terminal integrado (Cmd+`/Ctrl+`).
+Manager View (Cmd+E/Ctrl+E) gerencia ate 3 agentes em paralelo.
 
-Em resumo: drop articles/filler/pleasantries, fragments OK, technical terms exatos.
-Código, commits, PRs e documentação técnica sempre em prosa normal.
+## Permissoes do agente
+
+**PODEM:**
+- Editar Apex/LWC/XML em `force-app/**`
+- Rodar `sf` CLI (queries, deploy validate, retrieve)
+- Operacoes Git (commit, push em branches feature/fix/hotfix/*)
+- Consultar `dev-org` via MCP
+
+**NAO PODEM:**
+- Deploy direto em `prod-org` ou `staging-org`
+- Commit direto em `main`, `staging`, `develop` (so via PR)
+- DML via MCP sem confirmacao explicita
+- Modificar `.github/workflows/**` ou `.claude/settings.json` sem aprovacao
+- Login em qualquer org (`sf org login *` esta bloqueado nas permissions)
+
+## Skills auto-invocaveis disponiveis
+
+15 skills em `.claude/skills/<nome>/SKILL.md` sao invocadas automaticamente
+quando o contexto casa com a `description`. Lista completa + commands
+equivalentes na secao "Skills auto-invocaveis" do `README.md`.
+
+Categorias rapidas:
+- **Diagnostico:** setup/empresa-contexto, setup/org-metadata, analyze/org-diagnostico
+- **Design (pre-coding):** design/lwc, design/data-model, design/flow, design/permissions, design/rest-integration
+- **Review (pre-PR):** review/apex, review/lwc, review/security, review/flow, review/data-model
+- **Testes:** test/plan, test/generate, test/data-factory
+
+## Manager View — paralelismo
+
+Para tasks **independentes** use Cmd+E / Ctrl+E para abrir multiplos agentes:
+
+```
+Agente 1: novo LWC component
+Agente 2: novo Apex Controller
+Agente 3: test class do controller
+```
+
+Revise os artifacts de cada agente **antes** de fazer merge do trabalho —
+agentes paralelos nao veem mudancas uns dos outros.
+
+Nao use paralelismo para tasks que dependem entre si (Service que usa Wrapper
+que ainda nao existe) — fica no mesmo agente sequencial.

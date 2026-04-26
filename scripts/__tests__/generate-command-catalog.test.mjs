@@ -93,8 +93,7 @@ test('agrupa comandos por namespace na ordem definida', () => {
 test('inclui argument-hint no comando se presente', () => {
     const sandbox = setupSandbox(
         {
-            'test/generate.md':
-                '---\ndescription: Gera test\nargument-hint: [classe]\n---\n'
+            'test/generate.md': '---\ndescription: Gera test\nargument-hint: [classe]\n---\n'
         },
         README_BASE
     );

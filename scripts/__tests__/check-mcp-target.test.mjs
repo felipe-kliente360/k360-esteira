@@ -78,7 +78,7 @@ test('falha quando MCP aponta para production', () => {
     const result = runWithMcp(
         JSON.stringify({
             mcpServers: {
-                'sf': { env: { SF_TARGET_ORG: 'production' } }
+                sf: { env: { SF_TARGET_ORG: 'production' } }
             }
         })
     );
@@ -88,7 +88,7 @@ test('falha quando MCP aponta para production', () => {
 test('falha quando MCP aponta para prd', () => {
     const result = runWithMcp(
         JSON.stringify({
-            mcpServers: { 'sf': { env: { SF_TARGET_ORG: 'prd' } } }
+            mcpServers: { sf: { env: { SF_TARGET_ORG: 'prd' } } }
         })
     );
     assert.equal(result.status, 1);
@@ -113,7 +113,7 @@ test('passa com mcpServers vazio', () => {
 test('passa com server sem SF_TARGET_ORG', () => {
     const result = runWithMcp(
         JSON.stringify({
-            mcpServers: { 'sf': { command: 'sf', args: ['mcp', 'start'] } }
+            mcpServers: { sf: { command: 'sf', args: ['mcp', 'start'] } }
         })
     );
     assert.equal(result.status, 0);

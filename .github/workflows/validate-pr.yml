@@ -188,10 +188,23 @@ jobs:
             --source-dir force-app \
             --target-org "$TARGET_ALIAS" \
             --test-level RunLocalTests \
-            --verbose
+            --json \
+            --verbose | tee deploy-result.json
+
+      - name: Coverage Gate (>=85% por classe)
+        if: always() && hashFiles('deploy-result.json') != ''
+        run: node scripts/coverage-gate.mjs deploy-result.json --min 85 --ignore Exemplo
 
       - name: Exibir resultado
         if: always()
         env:
           TARGET_ALIAS: ${{ needs.detect-target.outputs.target-alias }}
         run: sf org display --target-org "$TARGET_ALIAS"
+
+      - name: Upload coverage artifact
+        if: always() && hashFiles('deploy-result.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: deploy-coverage-${{ github.run_id }}
+          path: deploy-result.json
+          retention-days: 7

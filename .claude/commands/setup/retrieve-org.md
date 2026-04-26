@@ -52,6 +52,23 @@ antes de fazer o retrieve?" (ex: Profiles, Managed Package components)
 5. Se houver tipos a excluir (ex: componentes de managed packages
 que não devem ser versionados), remove do package.xml antes de continuar.
 
+> ⚠️ **Tipos com wildcard limitado** — `*` em `package.xml` **não cobre** alguns
+> tipos. Eles precisam de membros explícitos ou serão silenciosamente ignorados:
+>
+> | Tipo | Por quê | Como tratar |
+> |------|---------|-------------|
+> | `StandardValueSet` | Lista finita predefinida pela plataforma | Listar membros: `AccountType`, `CaseStatus`, `LeadSource`, etc. |
+> | `GlobalValueSetTranslation` | Filhos de Global Value Set | Listar cada tradução explicitamente |
+> | `Translations` | Filhos de Custom Object | Listar cada idioma explicitamente |
+> | `CustomObjectTranslation` | Filhos de Custom Object | `<members>Conta__c-pt_BR</members>` |
+> | `EmailServicesAddress` | Filhos de Email Services Function | Listar nome completo |
+> | `ManagedTopics` | Filhos de Site/Network | Membros explícitos |
+> | `Settings` | `*Settings` org-level | Listar cada um (`AccountSettings`, `CaseSettings`, etc.) |
+>
+> Se o time usa picklists customizadas em campos standard (ex: tradução
+> custom de `Industry`), **adicione `StandardValueSet` com members antes
+> do retrieve** — caso contrário o deploy de volta perderá essas traduções.
+
 6. Executa o retrieve completo baseado no manifest gerado:
 ```bash
 sf project retrieve start \

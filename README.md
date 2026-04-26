@@ -18,9 +18,9 @@ referências de design SLDS e configuração de CI/CD para deploy automatizado.
 8. [Skills de Design — design/](#skills-de-design--design)
 9. [Skills auto-invocáveis — `.claude/skills/`](#skills-auto-invocáveis--claudeskills)
 10. [MCP — acesso à org em tempo real](#mcp--acesso-à-org-em-tempo-real)
-10. [O manifest e o retrieve](#o-manifest-e-o-retrieve)
-11. [IDE + Claude Code vs Navegador Salesforce](#ide--claude-code-vs-navegador-salesforce)
-12. [Referência completa de comandos](#referência-completa-de-comandos)
+11. [O manifest e o retrieve](#o-manifest-e-o-retrieve)
+12. [IDE + Claude Code vs Navegador Salesforce](#ide--claude-code-vs-navegador-salesforce)
+13. [Referência completa de comandos](#referência-completa-de-comandos)
 
 ---
 
@@ -131,7 +131,7 @@ feature/* → develop → staging → main
 ```
 meu-projeto/
 ├── .claude/
-│   ├── commands/                ← 49 comandos Claude prontos (11 grupos)
+│   ├── commands/                ← 50 comandos Claude prontos (11 grupos)
 │   │   ├── run/                 ← orquestradores (sequências completas)
 │   │   ├── setup/               ← configuração inicial
 │   │   ├── day/                 ← rotina diária
@@ -143,7 +143,7 @@ meu-projeto/
 │   │   ├── test/                ← skills de testes
 │   │   ├── doc/                 ← skills de documentação
 │   │   └── analyze/             ← análise de impacto e diagnóstico
-│   ├── skills/                  ← 13 skills auto-invocáveis (review, test, design, analyze, doc)
+│   ├── skills/                  ← 15 skills auto-invocáveis (review, test, design, analyze, doc)
 │   ├── references/              ← base de conhecimento de skills + commands
 │   │   ├── apex-best-practices.md
 │   │   ├── data-model-best-practices.md
@@ -293,7 +293,7 @@ Esses arquivos ficam no `.forceignore` — nunca são deployados para a org.
 
 ## Skills auto-invocáveis — `.claude/skills/`
 
-Além dos commands (invocação explícita via `/`), o template inclui **13 skills**
+Além dos commands (invocação explícita via `/`), o template inclui **15 skills**
 em `.claude/skills/<nome>/SKILL.md` que o Claude **invoca automaticamente** quando
 o contexto da conversa casa com a `description` do frontmatter.
 
@@ -310,6 +310,8 @@ permanece disponível para invocação explícita.
 |---|---|---|
 | `review-apex` | Edição/revisão de `.cls`/`.trigger`, pré-PR Apex | `/project:review/apex` |
 | `review-lwc` | Edição em `force-app/main/default/lwc/**`, pré-PR LWC | `/project:review/lwc` |
+| `review-flow` | Edição em `force-app/main/default/flows/**`, pré-PR Flow | *(use skill direto)* |
+| `review-data-model` | Edição em `force-app/main/default/objects/**`, pré-PR schema | *(use skill direto)* |
 | `review-security` | Menção a "segurança", "FLS", "OWD", "LGPD", edição Profile/PS | `/project:review/security` |
 | `test-plan` | "Quais cenários testar?", antes de gerar test class | `/project:test/plan` |
 | `test-generate` | "Cria teste para X", Apex novo sem `*Test.cls` | `/project:test/generate` |
@@ -529,6 +531,7 @@ Fluxo: **escreve na IDE → commit → PR → CI/CD valida → deploy automátic
 |---|---|
 | `/project:mcp/query [soql-ou-pergunta]` | Consulta objetos, campos, SOQL, cobertura de testes em tempo real |
 | `/project:mcp/status` | Verifica conexão MCP, testa query, re-autentica se necessário |
+| `/project:mcp/switch-target` | Troca SF_TARGET_ORG do MCP server com validação anti-prod (não pode apontar para staging/prod) |
 
 ### 🎨 design/ — Design Pré-Coding
 
