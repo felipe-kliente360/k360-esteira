@@ -2,9 +2,9 @@
 
 ## Orgs
 
-- **Dev**: felipe@kliente360.com.dev | alias: `k360-dev`
-- **Staging**: felipe@kliente360.com.homol | alias: `k360-homol`
-- **Production**: felipe@kliente360.com | alias: `k360-prod`
+- **Dev**: felipe@kliente360.com.dev | alias: `dev-org`
+- **Staging**: felipe@kliente360.com.homol | alias: `staging-org` | instance: https://test.salesforce.com
+- **Production**: felipe@kliente360.com | alias: `prod-org`
 
 ### Regra de deploy
 
