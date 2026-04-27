@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Tipo__c</fullName>
+    <label>Tipo</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Cliente</fullName>
+                <default>false</default>
+                <label>Cliente</label>
+            </value>
+            <value>
+                <fullName>Parceiro</fullName>
+                <default>false</default>
+                <label>Parceiro</label>
+            </value>
+            <value>
+                <fullName>Funcionario</fullName>
+                <default>false</default>
+                <label>Funcionario</label>
+            </value>
+            <value>
+                <fullName>Ex-funcionario</fullName>
+                <default>false</default>
+                <label>Ex-funcionario</label>
+            </value>
+            <value>
+                <fullName>Vendedor</fullName>
+                <default>false</default>
+                <label>Vendedor</label>
+            </value>
+            <value>
+                <fullName>Recurso 3ro</fullName>
+                <default>false</default>
+                <label>Recurso 3ro</label>
+            </value>
+            <value>
+                <fullName>Socio</fullName>
+                <default>false</default>
+                <label>Socio</label>
+            </value>
+            <value>
+                <fullName>Outro</fullName>
+                <default>false</default>
+                <label>Outro</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,44 @@
+<template>
+  <div class="related-list-style-div"></div>
+  <div class="slds-card_boundary">
+    <div class="slds-page-header related-list-header">
+      <div class="slds-page-header__row">
+          <div class="slds-page-header__col-title">
+            <div class="slds-media">
+              <div class="slds-media__figure">
+                <lightning-icon icon-name={iconName} alternative-text={relatedListTitle} size="small" title="large size"></lightning-icon>
+              </div>
+              <div class="slds-media__body">
+                <div class="slds-page-header__name">
+                  <div class="slds-page-header__name-title">
+                      <h1><span class="slds-page-header__title slds-truncate related-list-title" title={relatedListTitle}>{relatedListTitle}</span></h1>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <template if:true={showListMeta}>
+          <div class="slds-page-header__row">
+            <div class="slds-page-header__col-meta">
+              <p class="slds-page-header__meta-text related-list-meta">{recordCountMeta} itens</p>
+            </div>
+          </div>
+        </template>
+    </div>
+    <div class="related-list-body">
+      <template if:true={showLoading}>
+          <lightning-spinner alternative-text="Loading"></lightning-spinner>
+      </template>
+      <lightning-datatable
+          wrap-table-header="true"
+          columns={columns}
+          data={data}
+          hide-checkbox-column="true"
+          min-column-width="200px"
+          key-field="Id"
+          show-row-number-column="true">
+      </lightning-datatable>
+    </div>
+  </div>
+</template>

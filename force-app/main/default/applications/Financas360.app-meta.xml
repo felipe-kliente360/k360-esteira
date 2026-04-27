@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <brand>
+        <headerColor>#FDBB2E</headerColor>
+        <logo>icone_fundo_verde_png</logo>
+        <logoVersion>1</logoVersion>
+        <shouldOverrideOrgTheme>true</shouldOverrideOrgTheme>
+    </brand>
+    <description>Gestão financeira da Kliente 360</description>
+    <formFactors>Small</formFactors>
+    <formFactors>Large</formFactors>
+    <isNavAutoTempTabsDisabled>false</isNavAutoTempTabsDisabled>
+    <isNavPersonalizationDisabled>true</isNavPersonalizationDisabled>
+    <isNavTabPersistenceDisabled>false</isNavTabPersistenceDisabled>
+    <isOmniPinnedViewEnabled>false</isOmniPinnedViewEnabled>
+    <label>Finanças 360</label>
+    <navType>Standard</navType>
+    <tabs>standard-home</tabs>
+    <tabs>standard-MobileHome</tabs>
+    <tabs>Despesa__c</tabs>
+    <tabs>Faturamento__c</tabs>
+    <tabs>Projeto__c</tabs>
+    <tabs>standard-WaveHomeLightning</tabs>
+    <tabs>standard-report</tabs>
+    <tabs>standard-Dashboard</tabs>
+    <tabs>DespesaVariavel__c</tabs>
+    <uiType>Lightning</uiType>
+    <utilityBar>Finan_as_360_UtilityBar</utilityBar>
+</CustomApplication>

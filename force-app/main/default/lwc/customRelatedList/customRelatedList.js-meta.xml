@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>61.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Custom Related List</masterLabel>
+    <description>Custom Related Datatable</description>
+    <targets>
+        <target>lightning__RecordPage</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__RecordPage">
+            <property name="iconName" type="String" label="Related list icon name" default="standard:campaign" description="Use a notação SLDS icons." required="true"/>
+            <property name="relatedListTitle" type="String" label="Title" default="Spin Questions" required="true"/>
+            <property name="targetObjectApiName" type="String" label="Objeto alvo" default="SpinQuestion__c" description="Forneça o nome API do objeto que deseja exibir" required="true"/>
+            <property name="fieldsToQuery" type="String" label="Campos para tabela" default="Question__c,Context__c" description="Campos para tabela em ordem de exibição" required="true"/>
+            <property name="columnsSize" type="String" label="Tamanho das colunas em px" default="100,400" description="Insira o tamanho em pixels das colunas na ordem dos campos citados acima" required="true"/>
+            <property name="leadRelationshipField" type="String" label="Lead Relationship on Target" default="Lead__c" description="Campos de relacionamento do registro atual" required="true"/>
+            <property name="campaignRelationshipField" type="String" label="Campaign Relationship on Target" default="Campaign__c" description="Campos de relacionamento do registro atual" required="true"/>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

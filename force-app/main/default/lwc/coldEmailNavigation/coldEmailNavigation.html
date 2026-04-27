@@ -1,0 +1,16 @@
+<template>
+  <lightning-card title={title}>
+      <template if:true={currentEmailId}>
+          <c-cold-email-record-view record-id={currentEmailId}></c-cold-email-record-view>
+      </template>
+      <template if:false={currentEmailId}>
+          <p>Carregando...</p>
+      </template>
+
+      <div class="navigation-buttons">
+          <lightning-button-icon icon-name="utility:chevronleft" alternative-text="Previous" onclick={handlePrevious} disabled={disablePrevious}></lightning-button-icon>
+          <lightning-button label="Enviar Email" variant="brand" onclick={handleSendEmail}></lightning-button>
+          <lightning-button-icon icon-name="utility:chevronright" alternative-text="Next" onclick={handleNext} disabled={disableNext}></lightning-button-icon>
+      </div>
+  </lightning-card>
+</template>

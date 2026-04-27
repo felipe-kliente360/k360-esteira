@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<HighVelocitySalesSettings xmlns="http://soap.sforce.com/2006/04/metadata">
+    <enableACAutoSendEmail>true</enableACAutoSendEmail>
+    <enableACChangeTargetAssignee>true</enableACChangeTargetAssignee>
+    <enableACSkipWeekends>false</enableACSkipWeekends>
+    <enableBusinessHours>true</enableBusinessHours>
+    <enableCadenceVariantTestingPref>false</enableCadenceVariantTestingPref>
+    <enableChgTgtAssigneeUsrPermPref>false</enableChgTgtAssigneeUsrPermPref>
+    <enableDispositionCategory>true</enableDispositionCategory>
+    <enableEngagementWaveAnalyticsPref>false</enableEngagementWaveAnalyticsPref>
+    <enableHighVelocitySales>true</enableHighVelocitySales>
+    <enableHighVelocitySalesSetup>true</enableHighVelocitySalesSetup>
+    <enableLogACallForCTIPref>true</enableLogACallForCTIPref>
+    <enableLogTasksForLinkedInPref>true</enableLogTasksForLinkedInPref>
+    <enableOpportunityAttributionPermPref>true</enableOpportunityAttributionPermPref>
+    <enableProspectingCenterPref>false</enableProspectingCenterPref>
+    <enableQuickCadenceAutoSendEmail>true</enableQuickCadenceAutoSendEmail>
+    <enableTaskLoggingPref>true</enableTaskLoggingPref>
+</HighVelocitySalesSettings>

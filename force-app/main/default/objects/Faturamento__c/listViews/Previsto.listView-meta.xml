@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Previsto</fullName>
+    <columns>NAME</columns>
+    <columns>Projeto__c</columns>
+    <columns>Valor__c</columns>
+    <columns>DataFaturamento__c</columns>
+    <columns>DataVencimento__c</columns>
+    <columns>DataPagamento__c</columns>
+    <columns>Status__c</columns>
+    <columns>NumeroNF__c</columns>
+    <columns>AliquotaCNAE__c</columns>
+    <columns>Imposto__c</columns>
+    <columns>Comentario__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Status__c</field>
+        <operation>notEqual</operation>
+        <value>Faturado,Recebido,Cancelado</value>
+    </filters>
+    <label>Previsto para faturar</label>
+</ListView>

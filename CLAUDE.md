@@ -37,6 +37,24 @@ Nunca deploy direto para k360-prod. Nunca deploy manual em producao.
 
 ---
 
+## Objetos Principais da Org (k360-prod)
+
+Custom objects retrieved em 2026-04-27:
+
+- `ColdMessage__c` — mensagens de prospecção (cold outreach)
+- `DRE__c` — Demonstrativo de Resultados do Exercício
+- `Despesa__c` / `DespesaVariavel__c` — controle financeiro
+- `EnrichmentReport__c` — relatórios de enriquecimento de dados
+- `Faturamento__c` — faturamento
+- `Projeto__c` — projetos
+- `Rapport__c` — relacionamento/rapport com cliente
+- `SpinQuestion__c` — perguntas SPIN selling
+- `ValueProposition__c` — propostas de valor
+
+Managed packages (não modificar): `CHANNEL_ORDERS__*`, `sfcma__*`
+
+---
+
 ## Arquitetura Apex
 
 - Trigger Handler obrigatorio: Trigger -> Handler -> Service

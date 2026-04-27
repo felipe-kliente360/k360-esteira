@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Status --></label>
+    <name>Status__c</name>
+    <picklistValues>
+        <masterLabel>Cancelado</masterLabel>
+        <translation><!-- Cancelado --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Pago</masterLabel>
+        <translation><!-- Pago --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Previsto</masterLabel>
+        <translation><!-- Previsto --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Programado</masterLabel>
+        <translation><!-- Programado --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

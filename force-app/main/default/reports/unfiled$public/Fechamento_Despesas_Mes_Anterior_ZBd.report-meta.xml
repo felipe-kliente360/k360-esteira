@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>CUST_NAME</field>
+    </columns>
+    <columns>
+        <aggregateTypes>Sum</aggregateTypes>
+        <field>Despesa__c.Valor__c</field>
+    </columns>
+    <columns>
+        <field>Despesa__c.DataPagamento__c</field>
+    </columns>
+    <columns>
+        <field>Despesa__c.Projeto__c</field>
+    </columns>
+    <columns>
+        <field>Despesa__c.PagoA__c</field>
+    </columns>
+    <columns>
+        <field>Despesa__c.Comentario__c</field>
+    </columns>
+    <filter>
+        <criteriaItems>
+            <column>Despesa__c.Tipo__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>notEqual</operator>
+            <value>Lucro ao socio</value>
+        </criteriaItems>
+    </filter>
+    <format>Summary</format>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>Despesa__c.Status__c</field>
+        <sortOrder>Desc</sortOrder>
+    </groupingsDown>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>Despesa__c.Tipo__c</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <name>Fechamento Despesas Mes Anterior</name>
+    <params>
+        <name>co</name>
+        <value>0</value>
+    </params>
+    <reportType>CustomEntity$Despesa__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>Despesa__c.DataPagamento__c</dateColumn>
+        <interval>INTERVAL_LASTMONTH</interval>
+    </timeFrameFilter>
+</Report>

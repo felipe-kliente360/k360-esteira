@@ -76,9 +76,9 @@ que não devem ser versionados), remove do package.xml antes de continuar.
 ```bash
 sf project retrieve start \
   --manifest manifest/package.xml \
-  --target-org k360-prod \
-  --output-dir force-app
+  --target-org k360-prod
 ```
+(sem `--output-dir`: o sf usa o package directory padrão de `sfdx-project.json` — passar `force-app` explicitamente conflita com a declaração de packageDirectories.)
 
 ---
 

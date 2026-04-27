@@ -1,0 +1,12 @@
+.slds-card {
+  padding: 1rem;
+}
+
+.slds-grid {
+  margin-bottom: 1rem;
+}
+
+.border {
+  border-bottom: 1px solid #C9C9C9;
+  padding-bottom: 5px;
+}

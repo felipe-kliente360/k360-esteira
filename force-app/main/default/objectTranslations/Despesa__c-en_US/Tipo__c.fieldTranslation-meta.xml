@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Tipo --></label>
+    <name>Tipo__c</name>
+    <picklistValues>
+        <masterLabel>Comissao</masterLabel>
+        <translation><!-- Comissao --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Contabilidade</masterLabel>
+        <translation><!-- Contabilidade --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Custo de projeto</masterLabel>
+        <translation><!-- Custo de projeto --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Ferramentas</masterLabel>
+        <translation><!-- Ferramentas --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Impostos</masterLabel>
+        <translation><!-- Impostos --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Lucro ao socio</masterLabel>
+        <translation><!-- Lucro ao socio --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Marketing</masterLabel>
+        <translation><!-- Marketing --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Outro</masterLabel>
+        <translation><!-- Outro --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Salario</masterLabel>
+        <translation><!-- Salario --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Saúde</masterLabel>
+        <translation><!-- Saúde --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

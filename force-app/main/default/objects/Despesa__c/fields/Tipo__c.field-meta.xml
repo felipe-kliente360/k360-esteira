@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Tipo__c</fullName>
+    <label>Tipo</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Salario</fullName>
+                <default>false</default>
+                <label>Salario</label>
+            </value>
+            <value>
+                <fullName>Custo de projeto</fullName>
+                <default>false</default>
+                <label>Custo de projeto</label>
+            </value>
+            <value>
+                <fullName>Comissao</fullName>
+                <default>false</default>
+                <label>Comissao</label>
+            </value>
+            <value>
+                <fullName>Lucro ao socio</fullName>
+                <default>false</default>
+                <label>Lucro ao socio</label>
+            </value>
+            <value>
+                <fullName>Impostos</fullName>
+                <default>false</default>
+                <label>Impostos</label>
+            </value>
+            <value>
+                <fullName>Ferramentas</fullName>
+                <default>false</default>
+                <label>Ferramentas</label>
+            </value>
+            <value>
+                <fullName>Contabilidade</fullName>
+                <default>false</default>
+                <label>Contabilidade</label>
+            </value>
+            <value>
+                <fullName>Marketing</fullName>
+                <default>false</default>
+                <label>Marketing</label>
+            </value>
+            <value>
+                <fullName>Saúde</fullName>
+                <default>false</default>
+                <label>Saúde</label>
+            </value>
+            <value>
+                <fullName>Outro</fullName>
+                <default>false</default>
+                <label>Outro</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>
