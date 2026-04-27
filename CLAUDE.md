@@ -1,19 +1,23 @@
 # Instrucoes do Projeto - Salesforce B2B
 
 ## Orgs
-- **Dev**: SEU-EMAIL-DEV@empresa.com | alias: `dev-org`
-- **Staging**: SEU-EMAIL-STAGING@empresa.com | alias: `staging-org` | instance: https://test.salesforce.com
-- **Production**: SEU-EMAIL-PROD@empresa.com | alias: `prod-org`
+
+- **Dev**: felipe@kliente360.com.dev | alias: `k360-dev`
+- **Staging**: felipe@kliente360.com.homol | alias: `k360-homol`
+- **Production**: felipe@kliente360.com | alias: `k360-prod`
 
 ### Regra de deploy
+
 ```
 dev-org -> staging-org -> prod-org
 ```
+
 Nunca deploy direto para prod-org. Nunca deploy manual em producao.
 
 ---
 
 ## IDE
+
 - Editor principal: Google Antigravity (ou VS Code)
 - Claude Code roda no terminal integrado (Cmd+` / Ctrl+`)
 - Para abrir o projeto: antigravity . (ou code .)
@@ -22,6 +26,7 @@ Nunca deploy direto para prod-org. Nunca deploy manual em producao.
 ---
 
 ## Padroes de API Name
+
 - Objetos custom: `NomeObjeto__c`
 - Campos custom: `NomeCampo__c`
 - Apex Classes: `PascalCase`
@@ -33,6 +38,7 @@ Nunca deploy direto para prod-org. Nunca deploy manual em producao.
 ---
 
 ## Arquitetura Apex
+
 - Trigger Handler obrigatorio: Trigger -> Handler -> Service
 - Zero SOQL/DML em loops
 - @AuraEnabled(cacheable=true) quando possivel
@@ -41,6 +47,7 @@ Nunca deploy direto para prod-org. Nunca deploy manual em producao.
 ---
 
 ## Testes
+
 - Cobertura minima: 85% por classe
 - Sempre @TestSetup, nunca SeeAllData=true
 - Testar positivo, negativo e bulk (200+)
@@ -48,6 +55,7 @@ Nunca deploy direto para prod-org. Nunca deploy manual em producao.
 ---
 
 ## MCP
+
 - Salesforce DX MCP Server conectado a dev-org
 - Consultas de leitura livres, DML exige confirmacao
 - Nunca MCP em prod-org
@@ -55,12 +63,14 @@ Nunca deploy direto para prod-org. Nunca deploy manual em producao.
 - Multi-org: `.claude/references/multi-org-mcp.md`
 
 ## Manifest / Retrieve
+
 - Wildcard `*` em `package.xml` nao cobre todos os tipos
 - Consultar antes de retrieve: `.claude/references/manifest-wildcard-caveats.md`
 
 ---
 
 ## Estrutura de pacotes
+
 - `force-app/` — codigo real do projeto (deploya na org)
 - `force-app-exemplos/` — referencia permanente (prefixo `ExemploK360_*`,
   ignorado pelo `.forceignore`, NUNCA deploya). Veja
@@ -69,7 +79,8 @@ Nunca deploy direto para prod-org. Nunca deploy manual em producao.
 ---
 
 ## Git
-- Branches: main / staging / develop / feature/* / fix/* / hotfix/*
+
+- Branches: main / staging / develop / feature/_ / fix/_ / hotfix/\*
 - Conventional Commits em ingles
 - Nunca commitar direto em main ou staging
 - Sempre PR com CI verde antes do merge
@@ -77,6 +88,7 @@ Nunca deploy direto para prod-org. Nunca deploy manual em producao.
 ---
 
 ## Padroes de Codigo
+
 - Comentarios: portugues | Commits: ingles
 - Indentacao: 4 espacos | Max 200 linhas por classe
 
@@ -104,23 +116,23 @@ casa com a `description` do frontmatter — usuario nao precisa lembrar de slash
 
 Skills disponiveis:
 
-| Skill | Trigger automatico quando |
-|-------|---------------------------|
-| `review-apex` | Edicao/revisao de `.cls` ou `.trigger`, pre-PR Apex |
-| `review-lwc` | Edicao em `force-app/main/default/lwc/**`, pre-PR LWC |
-| `review-flow` | Edicao em `force-app/main/default/flows/**`, pre-PR Flow |
-| `review-data-model` | Edicao em `force-app/main/default/objects/**`, pre-PR schema |
-| `review-security` | Mencao a "seguranca", "FLS", "OWD", "LGPD", edicao Profile/PS |
-| `test-plan` | "Quais cenarios testar?", antes de gerar test class |
-| `test-generate` | "Cria teste para X", Apex novo sem `*Test.cls` |
-| `test-data-factory` | TestDataFactory ausente, mencao a fabrica de dados |
-| `design-lwc` | "Novo componente", "design da tela", mockup pre-coding |
-| `design-data-model` | "Criar objeto", "novo schema", modelagem ERD |
-| `design-flow` | "Criar Flow", "automacao", "Process Builder" |
-| `design-permissions` | "Permission set", "perfis", arquitetura de acessos |
-| `design-rest-integration` | "Integrar API", "Swagger", "Postman", callout REST |
-| `analyze-impact` | "Vai quebrar?", "se eu mudar X", refactor de existente |
-| `doc-tecnica` | "Documentar essa classe", handoff para outro time |
+| Skill                     | Trigger automatico quando                                     |
+| ------------------------- | ------------------------------------------------------------- |
+| `review-apex`             | Edicao/revisao de `.cls` ou `.trigger`, pre-PR Apex           |
+| `review-lwc`              | Edicao em `force-app/main/default/lwc/**`, pre-PR LWC         |
+| `review-flow`             | Edicao em `force-app/main/default/flows/**`, pre-PR Flow      |
+| `review-data-model`       | Edicao em `force-app/main/default/objects/**`, pre-PR schema  |
+| `review-security`         | Mencao a "seguranca", "FLS", "OWD", "LGPD", edicao Profile/PS |
+| `test-plan`               | "Quais cenarios testar?", antes de gerar test class           |
+| `test-generate`           | "Cria teste para X", Apex novo sem `*Test.cls`                |
+| `test-data-factory`       | TestDataFactory ausente, mencao a fabrica de dados            |
+| `design-lwc`              | "Novo componente", "design da tela", mockup pre-coding        |
+| `design-data-model`       | "Criar objeto", "novo schema", modelagem ERD                  |
+| `design-flow`             | "Criar Flow", "automacao", "Process Builder"                  |
+| `design-permissions`      | "Permission set", "perfis", arquitetura de acessos            |
+| `design-rest-integration` | "Integrar API", "Swagger", "Postman", callout REST            |
+| `analyze-impact`          | "Vai quebrar?", "se eu mudar X", refactor de existente        |
+| `doc-tecnica`             | "Documentar essa classe", handoff para outro time             |
 
 Skills e commands **coexistem**: usuario pode invocar `/project:review/apex` explicitamente
 ou simplesmente pedir "revisa essa classe" e a skill `review-apex` e disparada.

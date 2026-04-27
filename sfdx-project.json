@@ -8,7 +8,7 @@
       "path": "force-app-exemplos"
     }
   ],
-  "name": "NOME-DO-PROJETO",
+  "name": "k360-esteira",
   "namespace": "",
   "sfdcLoginUrl": "https://login.salesforce.com",
   "sourceApiVersion": "64.0"
