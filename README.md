@@ -100,7 +100,7 @@ Três workflows automáticos em `.github/workflows/`:
 
 | Workflow | Quando executa | O que faz |
 |---|---|---|
-| `validate-pr.yml` | Todo PR aberto | Autentica na dev-org, valida deploy + testes. Bloqueia merge se falhar |
+| `validate-pr.yml` | Todo PR aberto | Autentica na k360-dev, valida deploy + testes. Bloqueia merge se falhar |
 | `deploy-staging.yml` | Merge na branch `staging` | Deploy automático no sandbox de homologação |
 | `deploy-prod.yml` | Merge na branch `main` | Pausa para aprovação manual, depois deploy em produção |
 
@@ -110,9 +110,9 @@ Configurar em **Settings → Secrets and variables → Actions**:
 
 | Secret | Como gerar |
 |---|---|
-| `SF_AUTH_URL_DEV` | `sf org display --target-org dev-org --verbose` |
-| `SF_AUTH_URL_STAGING` | `sf org display --target-org staging-org --verbose` |
-| `SF_AUTH_URL_PROD` | `sf org display --target-org prod-org --verbose` |
+| `SF_AUTH_URL_DEV` | `sf org display --target-org k360-dev --verbose` |
+| `SF_AUTH_URL_STAGING` | `sf org display --target-org k360-homol --verbose` |
+| `SF_AUTH_URL_PROD` | `sf org display --target-org k360-prod --verbose` |
 
 Copiar o campo **Sfdx Auth Url** do output de cada comando.
 
@@ -349,14 +349,14 @@ o Claude Code diretamente à org Salesforce em tempo real.
     "salesforce-dev": {
       "command": "sf",
       "args": ["mcp", "start"],
-      "env": { "SF_TARGET_ORG": "dev-org" }
+      "env": { "SF_TARGET_ORG": "k360-dev" }
     }
   }
 }
 ```
 
 ### Regras de uso
-- MCP conecta apenas na `dev-org` — nunca em staging ou produção
+- MCP conecta apenas na `k360-dev` — nunca em staging ou produção
 - Consultas de leitura são livres
 - Operações de escrita (DML) exigem confirmação explícita
 - Para verificar se está ativo: dentro do Claude Code, digitar `/mcp`
@@ -377,7 +377,7 @@ excluindo componentes de pacotes de terceiros (AppExchange).
 
 Para gerar um manifest baseado no que já existe na sua org:
 ```bash
-sf project generate manifest --from-org prod-org --output-dir manifest
+sf project generate manifest --from-org k360-prod --output-dir manifest
 ```
 
 ### O retrieve — o que vem e o que não vem
@@ -491,7 +491,7 @@ Fluxo: **escreve na IDE → commit → PR → CI/CD valida → deploy automátic
 | `/project:setup/mcp` | Instala @salesforce/mcp e configura .claude/mcp.json |
 | `/project:setup/org-metadata` | Retrieve completo + relatórios + Repomix em docs/org-completo.xml |
 | `/project:setup/retrieve-org` | Manifest --from-org, retrieve completo, diagnóstico de qualidade |
-| `/project:setup/salesforce` | Autentica dev-org, staging-org e prod-org via browser |
+| `/project:setup/salesforce` | Autentica k360-dev, k360-homol e k360-prod via browser |
 | `/project:setup/secrets` | Gera Auth URLs e salva SF_AUTH_URL_* no GitHub |
 | `/project:setup/tools` | Instala Homebrew/winget, Node.js, Claude Code, sf CLI, gh CLI, Antigravity, Java 21 |
 
@@ -524,7 +524,7 @@ Fluxo: **escreve na IDE → commit → PR → CI/CD valida → deploy automátic
 | `/project:deploy/prod` | Confirmação explícita → PR staging→main → aprovação manual → produção |
 | `/project:deploy/rollback` | Reverte para o último deploy validado (quick deploy ou revert+redeploy) |
 | `/project:deploy/staging` | CI verde no develop → PR develop→staging → acompanha deploy |
-| `/project:deploy/validate-prod` | Validate (check-only) em prod-org sem deploy. Pré-flight do PR staging→main |
+| `/project:deploy/validate-prod` | Validate (check-only) em k360-prod sem deploy. Pré-flight do PR staging→main |
 
 ### 🧠 mcp/ — Acesso à Org em Tempo Real
 

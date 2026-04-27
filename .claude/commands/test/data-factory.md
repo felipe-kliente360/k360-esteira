@@ -270,7 +270,7 @@ Gerar lista de refatorações recomendadas (não executa automaticamente).
 # Compila para verificar sintaxe
 sf project deploy validate \
   --source-dir force-app/main/default/classes/TestDataFactory.cls \
-  --target-org dev-org
+  --target-org k360-dev
 ```
 
 ---

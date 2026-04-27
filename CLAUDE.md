@@ -2,17 +2,17 @@
 
 ## Orgs
 
-- **Dev**: felipe@kliente360.com.dev | alias: `dev-org`
-- **Staging**: felipe@kliente360.com.homol | alias: `staging-org` | instance: https://test.salesforce.com
-- **Production**: felipe@kliente360.com | alias: `prod-org`
+- **Dev**: felipe@kliente360.com.dev | alias: `k360-dev` | instance: https://test.salesforce.com
+- **Staging**: felipe@kliente360.com.homol | alias: `k360-homol` | instance: https://test.salesforce.com
+- **Production**: felipe@kliente360.com | alias: `k360-prod`
 
 ### Regra de deploy
 
 ```
-dev-org -> staging-org -> prod-org
+k360-dev -> k360-homol -> k360-prod
 ```
 
-Nunca deploy direto para prod-org. Nunca deploy manual em producao.
+Nunca deploy direto para k360-prod. Nunca deploy manual em producao.
 
 ---
 
@@ -56,9 +56,9 @@ Nunca deploy direto para prod-org. Nunca deploy manual em producao.
 
 ## MCP
 
-- Salesforce DX MCP Server conectado a dev-org
+- Salesforce DX MCP Server conectado a k360-dev
 - Consultas de leitura livres, DML exige confirmacao
-- Nunca MCP em prod-org
+- Nunca MCP em k360-prod
 - Trocar target com seguranca: `/project:mcp/switch-target <alias>`
 - Multi-org: `.claude/references/multi-org-mcp.md`
 

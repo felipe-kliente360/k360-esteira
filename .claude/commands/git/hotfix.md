@@ -59,7 +59,7 @@ Uso: `/project:git/hotfix NOME-DO-HOTFIX`
    ```bash
    sf project deploy validate \
      --source-dir force-app \
-     --target-org dev-org \
+     --target-org k360-dev \
      --test-level RunSpecifiedTests \
      --tests <NomeDoTeste>
    ```

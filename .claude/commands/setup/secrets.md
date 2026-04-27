@@ -14,7 +14,7 @@ Gera os Auth URLs das orgs e salva como secrets no GitHub para o CI/CD funcionar
 
 2. Gera e salva o secret da org de dev:
 ```bash
-sf org display --target-org dev-org --verbose
+sf org display --target-org k360-dev --verbose
 ```
 Extrai o campo "Sfdx Auth Url" e salva:
 ```bash
@@ -23,7 +23,7 @@ gh secret set SF_AUTH_URL_DEV
 
 3. Gera e salva o secret do staging:
 ```bash
-sf org display --target-org staging-org --verbose
+sf org display --target-org k360-homol --verbose
 ```
 Extrai e salva:
 ```bash
@@ -32,7 +32,7 @@ gh secret set SF_AUTH_URL_STAGING
 
 4. Gera e salva o secret de produção:
 ```bash
-sf org display --target-org prod-org --verbose
+sf org display --target-org k360-prod --verbose
 ```
 Extrai e salva:
 ```bash

@@ -4,7 +4,7 @@
 
 **Tag:** v0.1.0
 **Data:** YYYY-MM-DD
-**Status de produção:** scaffold em dev-org (não promovido)
+**Status de produção:** scaffold em k360-dev (não promovido)
 
 ---
 

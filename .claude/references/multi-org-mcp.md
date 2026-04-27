@@ -1,25 +1,25 @@
 # Multi-org MCP — quando e como adicionar segundo target
 
 Por padrao, este template configura apenas **um** MCP server apontando
-para `dev-org`. Regra do projeto: MCP **nunca** em `staging-org` ou `prod-org`.
+para `k360-dev`. Regra do projeto: MCP **nunca** em `k360-homol` ou `k360-prod`.
 
-## Por que apenas dev-org
+## Por que apenas k360-dev
 
 - MCP permite SOQL e DML em tempo real — risco direto se for em prod
 - Salvaguardas: `scripts/check-mcp-target.mjs` em pre-commit, pre-push e CI
-- Lista proibida hard-coded: `staging-org`, `prod-org`, `production`, `prd`
+- Lista proibida hard-coded: `k360-homol`, `k360-prod`, `production`, `prd`
 
 ## Quando justifica adicionar segundo MCP
 
 Casos validos para adicionar um segundo server:
 
-1. **Sandbox de QA isolado** — alias diferente de staging-org
-2. **Scratch org temporaria** — para experimentacao sem afetar dev-org
+1. **Sandbox de QA isolado** — alias diferente de k360-homol
+2. **Scratch org temporaria** — para experimentacao sem afetar k360-dev
 3. **Dev secundaria de um time paralelo** — alias `dev-team-b`
 
 Casos **invalidos**:
 
-- Staging para investigar bug — use `sf data query --target-org staging-org` direto
+- Staging para investigar bug — use `sf data query --target-org k360-homol` direto
 - Prod para auditoria — use ferramentas oficiais Salesforce, nao MCP
 
 ## Como adicionar segundo server
@@ -28,10 +28,10 @@ Casos **invalidos**:
 
 ```bash
 # Aliases proibidos (qualquer match falha o check-mcp-target):
-# staging-org, prod-org, production, prd
+# k360-homol, k360-prod, production, prd
 ```
 
-Use nomes como `qa-sandbox`, `scratch-feature-x`, `dev-org-b`.
+Use nomes como `qa-sandbox`, `scratch-feature-x`, `k360-dev-b`.
 
 ### 2. Editar `.claude/mcp.json`
 
@@ -41,7 +41,7 @@ Use nomes como `qa-sandbox`, `scratch-feature-x`, `dev-org-b`.
     "salesforce-dev": {
       "command": "sf",
       "args": ["mcp", "start"],
-      "env": { "SF_TARGET_ORG": "dev-org" }
+      "env": { "SF_TARGET_ORG": "k360-dev" }
     },
     "salesforce-qa": {
       "command": "sf",
@@ -58,7 +58,7 @@ Use nomes como `qa-sandbox`, `scratch-feature-x`, `dev-org-b`.
 node scripts/check-mcp-target.mjs
 ```
 
-Saida esperada: `OK — MCP aponta apenas para dev-org.`
+Saida esperada: `OK — MCP aponta apenas para k360-dev.`
 
 Se falhar, o nome do alias caiu na lista proibida. Renomeie.
 
@@ -88,11 +88,11 @@ Sem especificar, Claude escolhe o primeiro listado.
 ## Adicionando alias proibido legitimamente (raro)
 
 Se voce tem um caso de uso muito especifico onde precisa apontar para um
-alias proibido (ex: `staging-org-readonly` clonado e read-only), edite a
+alias proibido (ex: `k360-homol-readonly` clonado e read-only), edite a
 lista em `scripts/check-mcp-target.mjs`:
 
 ```javascript
-const FORBIDDEN = ['staging-org', 'prod-org', 'production', 'prd'];
+const FORBIDDEN = ['k360-homol', 'k360-prod', 'production', 'prd'];
 // Adicione excecoes APENAS com aprovacao explicita do tech lead.
 ```
 
@@ -106,7 +106,7 @@ E **documente o motivo no commit** + PR review obrigatorio do security lead.
     "salesforce-dev": {
       "command": "sf",
       "args": ["mcp", "start"],
-      "env": { "SF_TARGET_ORG": "dev-org" }
+      "env": { "SF_TARGET_ORG": "k360-dev" }
     }
   }
 }
@@ -120,8 +120,8 @@ referencia MCP por nome.
 **MCP nao conecta:**
 ```bash
 sf org list                          # confirmar que alias existe
-sf org display --target-org dev-org  # verificar autenticacao
-sf mcp start --target-org dev-org    # testar manualmente
+sf org display --target-org k360-dev  # verificar autenticacao
+sf mcp start --target-org k360-dev    # testar manualmente
 ```
 
 **check-mcp-target falha em CI mas passa local:**
@@ -130,4 +130,4 @@ sf mcp start --target-org dev-org    # testar manualmente
 
 **MCP timeout:**
 - Verificar internet
-- Recriar autenticacao: `sf org login web --alias dev-org`
+- Recriar autenticacao: `sf org login web --alias k360-dev`

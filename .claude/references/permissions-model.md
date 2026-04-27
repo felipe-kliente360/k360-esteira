@@ -14,7 +14,7 @@ command ou skill esta executando.
 {
   "permissions": {
     "allow": ["Bash(git *)", "Edit(force-app/**)", ...],
-    "deny":  ["Bash(rm -rf *)", "Bash(sf project deploy start *prod-org*)", ...]
+    "deny":  ["Bash(rm -rf *)", "Bash(sf project deploy start *k360-prod*)", ...]
   }
 }
 ```
@@ -99,7 +99,7 @@ Estas permanecem em `deny` por padrao do template:
 - `Bash(git push --force *)` / `git push -f *` — sobrescreve historico remoto
 - `Bash(git reset --hard *)` — descarta trabalho local sem aviso
 - `Bash(sf org login *prod*)` — proibido logar em prod via Claude
-- `Bash(sf project deploy start *prod-org*)` — deploy direto prod proibido
+- `Bash(sf project deploy start *k360-prod*)` — deploy direto prod proibido
 - `Read(auth.txt)`, `Read(*.authurl)`, `Read(.env*)` — secrets
 
 Se precisar bypassar uma destas, faca manualmente fora do Claude Code.
@@ -107,7 +107,7 @@ Se precisar bypassar uma destas, faca manualmente fora do Claude Code.
 ## MCP — caso especial
 
 MCP server (`.claude/mcp.json`) tem seu proprio sistema. Regra do projeto:
-- MCP so aponta para `dev-org` (validado por `scripts/check-mcp-target.mjs`)
+- MCP so aponta para `k360-dev` (validado por `scripts/check-mcp-target.mjs`)
 - Pre-commit + pre-push + CI bloqueiam configuracao errada
 - Veja `.claude/references/multi-org-mcp.md` se precisar de outro target
 

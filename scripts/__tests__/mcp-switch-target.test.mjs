@@ -11,14 +11,14 @@ function run(args) {
     return spawnSync('node', [SCRIPT, ...args], { encoding: 'utf8' });
 }
 
-test('--check com alias proibido falha (prod-org)', () => {
-    const r = run(['--check', 'prod-org']);
+test('--check com alias proibido falha (k360-prod)', () => {
+    const r = run(['--check', 'k360-prod']);
     assert.equal(r.status, 1);
     assert.match(r.stderr, /lista proibida/);
 });
 
-test('--check com alias proibido falha (staging-org)', () => {
-    const r = run(['--check', 'staging-org']);
+test('--check com alias proibido falha (k360-homol)', () => {
+    const r = run(['--check', 'k360-homol']);
     assert.equal(r.status, 1);
 });
 
@@ -32,13 +32,13 @@ test('--check com alias proibido falha (prd)', () => {
     assert.equal(r.status, 1);
 });
 
-test('--check com alias case-insensitive PROD-ORG falha', () => {
-    const r = run(['--check', 'PROD-ORG']);
+test('--check com alias case-insensitive K360-PROD falha', () => {
+    const r = run(['--check', 'K360-PROD']);
     assert.equal(r.status, 1);
 });
 
-test('--check com alias liberado passa (dev-org)', () => {
-    const r = run(['--check', 'dev-org']);
+test('--check com alias liberado passa (k360-dev)', () => {
+    const r = run(['--check', 'k360-dev']);
     assert.equal(r.status, 0);
     assert.match(r.stdout, /liberado/);
 });

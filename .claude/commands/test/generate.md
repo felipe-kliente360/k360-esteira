@@ -303,7 +303,7 @@ Se sim:
 ```bash
 sf apex run test \
   --class-names NomeClasseTest \
-  --target-org dev-org \
+  --target-org k360-dev \
   --result-format human \
   --code-coverage
 ```

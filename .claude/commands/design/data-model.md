@@ -52,7 +52,7 @@ Antes de propor novos objetos, verificar o que já existe na org:
 # Listar objetos custom existentes
 sf data query \
   --query "SELECT QualifiedApiName, Label, Description FROM EntityDefinition WHERE IsCustomizable = true AND IsCustomSetting = false ORDER BY QualifiedApiName LIMIT 100" \
-  --target-org dev-org
+  --target-org k360-dev
 ```
 
 Identificar:

@@ -12,7 +12,7 @@ Pode ser re-executado a qualquer momento para atualizar o snapshot da org
 sem precisar refazer o contexto da empresa.
 
 Uso: /project:setup/org-metadata
-Uso com org específica: /project:setup/org-metadata prod-org
+Uso com org específica: /project:setup/org-metadata k360-prod
 
 ---
 
@@ -35,7 +35,7 @@ Se não, verifica o alias padrão do CLAUDE.md ou pergunta qual org usar.
 
 ```bash
 DIAG_DATE=$(date +%Y%m%d_%H%M)
-ORG_ALIAS=${1:-"prod-org"}
+ORG_ALIAS=${1:-"k360-prod"}
 WORK_DIR="docs/metadata-snapshot"
 
 mkdir -p "$WORK_DIR"/{reports,raw}

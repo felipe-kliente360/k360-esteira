@@ -141,5 +141,5 @@ PROXIMOS PASSOS
 Lembrar: Flow e criado no navegador (Flow Builder), nao na IDE.
 Apos criar, retrieve traz para versionamento:
 ```bash
-sf project retrieve start --metadata Flow:Nome --target-org staging-org
+sf project retrieve start --metadata Flow:Nome --target-org k360-homol
 ```

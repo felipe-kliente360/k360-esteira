@@ -20,7 +20,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const MCP = join(__dirname, '..', '.claude', 'mcp.json');
 const BACKUP = `${MCP}.bak`;
 
-const FORBIDDEN = ['staging-org', 'prod-org', 'production', 'prd'];
+const FORBIDDEN = ['k360-homol', 'k360-prod', 'production', 'prd'];
 
 const [, , mode, alias] = process.argv;
 

@@ -16,8 +16,8 @@ Mostra os servidores MCP configurados e seus status.
 
 2. Se o MCP estiver desconectado, tenta reconectar:
 ```bash
-sf org display --target-org dev-org
-sf mcp start --target-org dev-org
+sf org display --target-org k360-dev
+sf mcp start --target-org k360-dev
 ```
 
 3. Verifica se a sessão da org não expirou:
@@ -26,7 +26,7 @@ sf org list --all
 ```
 Se o status mostrar "expired", re-autentica:
 ```bash
-sf org login web --alias dev-org
+sf org login web --alias k360-dev
 ```
 
 4. Testa a conexão com uma query simples:

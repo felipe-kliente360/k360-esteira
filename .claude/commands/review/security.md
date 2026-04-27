@@ -36,17 +36,17 @@ Consultar a org via MCP para coletar evidências reais:
 # Usuários ativos sem login recente (30+ dias)
 sf data query \
   --query "SELECT Id, Name, Username, Profile.Name, LastLoginDate FROM User WHERE IsActive = true AND LastLoginDate < LAST_N_DAYS:30 ORDER BY LastLoginDate ASC NULLS FIRST LIMIT 50" \
-  --target-org dev-org
+  --target-org k360-dev
 
 # Contagem de System Admins ativos
 sf data query \
   --query "SELECT COUNT(Id) FROM User WHERE Profile.Name = 'System Administrator' AND IsActive = true" \
-  --target-org dev-org
+  --target-org k360-dev
 
 # Permission Sets atribuídas por usuário
 sf data query \
   --query "SELECT Assignee.Name, PermissionSet.Name FROM PermissionSetAssignment WHERE PermissionSet.IsOwnedByProfile = false ORDER BY Assignee.Name LIMIT 100" \
-  --target-org dev-org
+  --target-org k360-dev
 ```
 
 Ler metadados do retrieve para análise estática:

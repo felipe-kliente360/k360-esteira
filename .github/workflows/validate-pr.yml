@@ -109,15 +109,15 @@ jobs:
         run: |
           case "${{ github.base_ref }}" in
             main)
-              echo "alias=prod-org" >> "$GITHUB_OUTPUT"
+              echo "alias=k360-prod" >> "$GITHUB_OUTPUT"
               echo "secret-name=SF_AUTH_URL_PROD" >> "$GITHUB_OUTPUT"
               ;;
             staging)
-              echo "alias=staging-org" >> "$GITHUB_OUTPUT"
+              echo "alias=k360-homol" >> "$GITHUB_OUTPUT"
               echo "secret-name=SF_AUTH_URL_STAGING" >> "$GITHUB_OUTPUT"
               ;;
             *)
-              echo "alias=dev-org" >> "$GITHUB_OUTPUT"
+              echo "alias=k360-dev" >> "$GITHUB_OUTPUT"
               echo "secret-name=SF_AUTH_URL_DEV" >> "$GITHUB_OUTPUT"
               ;;
           esac

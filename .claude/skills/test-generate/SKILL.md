@@ -154,7 +154,7 @@ Salvar em `force-app/main/default/classes/NomeClasseTest.cls`.
 
 Oferecer: "Rodar testes agora?"
 ```bash
-sf apex run test --class-names NomeClasseTest --target-org dev-org \
+sf apex run test --class-names NomeClasseTest --target-org k360-dev \
   --result-format human --code-coverage
 ```
 

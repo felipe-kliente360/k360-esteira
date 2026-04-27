@@ -60,13 +60,13 @@ jobs:
           AUTH_FILE="$(mktemp)"
           trap 'rm -f "$AUTH_FILE"' EXIT
           printf '%s' "$AUTH_URL" > "$AUTH_FILE"
-          sf org login sfdx-url --sfdx-url-file "$AUTH_FILE" --alias staging-org
+          sf org login sfdx-url --sfdx-url-file "$AUTH_FILE" --alias k360-homol
 
       - name: Deploy com Testes
         run: |
           sf project deploy start \
             --source-dir force-app \
-            --target-org staging-org \
+            --target-org k360-homol \
             --test-level RunLocalTests \
             --json \
             --verbose | tee deploy-result.json
@@ -77,7 +77,7 @@ jobs:
 
       - name: Exibir resultado
         if: always()
-        run: sf org display --target-org staging-org
+        run: sf org display --target-org k360-homol
 
       - name: Upload deploy artifact
         if: always() && hashFiles('deploy-result.json') != ''

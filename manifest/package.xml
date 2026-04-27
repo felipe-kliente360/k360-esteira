@@ -38,7 +38,7 @@
          Wildcard `*` cobre tudo do tipo, mas alguns tipos
          (StandardValueSet, GlobalValueSetTranslation) exigem
          membros explícitos. Regenere com:
-           sf project generate manifest --from-org prod-org
+           sf project generate manifest --from-org k360-prod
     ═══════════════════════════════════════════════════ -->
     <types>
         <members>*</members>

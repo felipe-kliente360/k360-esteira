@@ -4,7 +4,7 @@ allowed-tools: Bash
 ---
 # Test Coverage Check — Validação de Cobertura ≥ 85%
 
-Roda `sf apex run test` na `dev-org` e falha (exit code não-zero) se
+Roda `sf apex run test` na `k360-dev` e falha (exit code não-zero) se
 qualquer classe ficar com cobertura abaixo de 85%. Usado:
 
 - Localmente antes de abrir PR (catch precoce)
@@ -17,14 +17,14 @@ Uso: `/project:test/coverage-check`
 
 1. **Confirma org**:
    ```bash
-   sf org display --target-org dev-org --json | jq -r '.result.username'
+   sf org display --target-org k360-dev --json | jq -r '.result.username'
    ```
    Se não autenticado: pergunta se quer autenticar agora.
 
 2. **Roda os testes** com cobertura code:
    ```bash
    sf apex run test \
-     --target-org dev-org \
+     --target-org k360-dev \
      --code-coverage \
      --result-format json \
      --wait 30 \

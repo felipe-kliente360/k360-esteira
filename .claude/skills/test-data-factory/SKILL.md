@@ -176,7 +176,7 @@ public class TestDataFactory {
 ```bash
 sf project deploy validate \
   --source-dir force-app/main/default/classes/TestDataFactory.cls \
-  --target-org dev-org
+  --target-org k360-dev
 ```
 
 Listar classes de teste existentes que podem ser refatoradas para usar a factory.

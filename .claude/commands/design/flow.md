@@ -52,7 +52,7 @@ Antes de propor, verificar o que já existe na org para o mesmo objeto:
 # Flows existentes por objeto
 sf data query \
   --query "SELECT ApiName, Label, ProcessType, TriggerType, Status FROM FlowDefinitionView WHERE TriggerType != null ORDER BY ApiName LIMIT 100" \
-  --target-org dev-org
+  --target-org k360-dev
 ```
 
 Ler metadados do retrieve:
@@ -265,5 +265,5 @@ não na IDE. Após criar e testar no sandbox, o retrieve trará o flow:
 ```bash
 sf project retrieve start \
   --metadata Flow:Contrato_AlertarVencimento \
-  --target-org staging-org
+  --target-org k360-homol
 ```

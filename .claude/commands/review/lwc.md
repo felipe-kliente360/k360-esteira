@@ -183,5 +183,5 @@ Cobertura de testes: não verificada — rodar /project:test/plan
 Corrige cada item com diff e confirmação antes de aplicar.
 Após correções: sugere rodar preview local:
 ```bash
-sf lightning dev component --name nomeComponente --target-org dev-org
+sf lightning dev component --name nomeComponente --target-org k360-dev
 ```

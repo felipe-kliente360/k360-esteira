@@ -45,17 +45,17 @@ Perguntar ao usuário:
 # Profiles existentes
 sf data query \
   --query "SELECT Id, Name, UserType FROM Profile ORDER BY Name LIMIT 50" \
-  --target-org dev-org
+  --target-org k360-dev
 
 # Permission Sets existentes (não de managed packages)
 sf data query \
   --query "SELECT Id, Name, Label, IsOwnedByProfile FROM PermissionSet WHERE IsOwnedByProfile = false AND NamespacePrefix = null ORDER BY Name LIMIT 100" \
-  --target-org dev-org
+  --target-org k360-dev
 
 # Permission Set Groups existentes
 sf data query \
   --query "SELECT Id, DeveloperName, MasterLabel FROM PermissionSetGroup ORDER BY DeveloperName LIMIT 50" \
-  --target-org dev-org
+  --target-org k360-dev
 ```
 
 Ler metadados do retrieve:

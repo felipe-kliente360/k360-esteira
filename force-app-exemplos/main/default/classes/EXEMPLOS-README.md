@@ -83,7 +83,7 @@ Se precisar rodar os exemplos numa org pessoal de dev:
 
 ```bash
 # Comentar a linha "force-app-exemplos/" no .forceignore
-sf project deploy start --source-dir force-app-exemplos --target-org dev-org
+sf project deploy start --source-dir force-app-exemplos --target-org k360-dev
 
 # Lembrar: requer Named Credential ExemploK360_API_NC criada manualmente
 # (Setup → Security → Named Credentials → URL: https://api.exemplo.com)

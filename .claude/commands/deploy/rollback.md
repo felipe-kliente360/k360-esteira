@@ -41,7 +41,7 @@ Uso: `/project:deploy/rollback`
 
 3. **Lista os últimos deploys bem-sucedidos**:
    ```bash
-   sf project deploy report --target-org <prod-org|staging-org> --limit 10
+   sf project deploy report --target-org <k360-prod|k360-homol> --limit 10
    ```
    Mostra Deploy IDs com timestamp e status.
 
@@ -58,7 +58,7 @@ Uso: `/project:deploy/rollback`
     ```bash
     sf project deploy quick \
       --job-id <DEPLOY_ID> \
-      --target-org prod-org \
+      --target-org k360-prod \
       --verbose
     ```
 

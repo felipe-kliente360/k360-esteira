@@ -37,11 +37,11 @@ function runWithMcp(mcpContent) {
     }
 }
 
-test('passa quando MCP aponta para dev-org', () => {
+test('passa quando MCP aponta para k360-dev', () => {
     const result = runWithMcp(
         JSON.stringify({
             mcpServers: {
-                'salesforce-dev': { env: { SF_TARGET_ORG: 'dev-org' } }
+                'salesforce-dev': { env: { SF_TARGET_ORG: 'k360-dev' } }
             }
         })
     );
@@ -49,29 +49,29 @@ test('passa quando MCP aponta para dev-org', () => {
     assert.match(result.stdout, /OK/);
 });
 
-test('falha quando MCP aponta para prod-org', () => {
+test('falha quando MCP aponta para k360-prod', () => {
     const result = runWithMcp(
         JSON.stringify({
             mcpServers: {
-                'salesforce-prod': { env: { SF_TARGET_ORG: 'prod-org' } }
+                'salesforce-prod': { env: { SF_TARGET_ORG: 'k360-prod' } }
             }
         })
     );
     assert.equal(result.status, 1);
     assert.match(result.stderr, /PROIBIDA/);
-    assert.match(result.stderr, /prod-org/);
+    assert.match(result.stderr, /k360-prod/);
 });
 
-test('falha quando MCP aponta para staging-org', () => {
+test('falha quando MCP aponta para k360-homol', () => {
     const result = runWithMcp(
         JSON.stringify({
             mcpServers: {
-                'salesforce-staging': { env: { SF_TARGET_ORG: 'staging-org' } }
+                'salesforce-staging': { env: { SF_TARGET_ORG: 'k360-homol' } }
             }
         })
     );
     assert.equal(result.status, 1);
-    assert.match(result.stderr, /staging-org/);
+    assert.match(result.stderr, /k360-homol/);
 });
 
 test('falha quando MCP aponta para production', () => {
@@ -123,8 +123,8 @@ test('detecta mesmo com multiplos servers se um for proibido', () => {
     const result = runWithMcp(
         JSON.stringify({
             mcpServers: {
-                'sf-dev': { env: { SF_TARGET_ORG: 'dev-org' } },
-                'sf-prod': { env: { SF_TARGET_ORG: 'prod-org' } }
+                'sf-dev': { env: { SF_TARGET_ORG: 'k360-dev' } },
+                'sf-prod': { env: { SF_TARGET_ORG: 'k360-prod' } }
             }
         })
     );

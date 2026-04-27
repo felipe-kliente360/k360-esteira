@@ -22,13 +22,13 @@ são silenciosamente ignorados em retrieve E em deploy.
 ```bash
 # Lista TODOS os StandardValueSet ativos na org
 sf data query \
-  --target-org dev-org \
+  --target-org k360-dev \
   --query "SELECT MasterLabel, Description FROM StandardValueSet" \
   --use-tooling-api
 
 # Lista todas as traduções ativas
 sf data query \
-  --target-org dev-org \
+  --target-org k360-dev \
   --query "SELECT Language FROM Translations" \
   --use-tooling-api
 ```
@@ -80,5 +80,5 @@ merge é obrigatória ao mexer em picklists/traduções.
 - [Salesforce Metadata API Coverage](https://developer.salesforce.com/docs/metadata-coverage)
 - Em dúvida sobre um tipo específico, rode:
   ```bash
-  sf project list metadata --target-org dev-org --metadata-type StandardValueSet
+  sf project list metadata --target-org k360-dev --metadata-type StandardValueSet
   ```

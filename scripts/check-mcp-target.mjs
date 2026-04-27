@@ -2,11 +2,11 @@
 /**
  * check-mcp-target.mjs
  *
- * Garante que `.claude/mcp.json` aponta APENAS para `dev-org`.
- * Falha (exit 1) se encontrar `staging-org` ou `prod-org` em
+ * Garante que `.claude/mcp.json` aponta APENAS para `k360-dev`.
+ * Falha (exit 1) se encontrar `k360-homol` ou `k360-prod` em
  * `SF_TARGET_ORG`. Usado em pre-commit e em CI.
  *
- * Regra do projeto: MCP só na dev-org. Nunca em staging ou produção.
+ * Regra do projeto: MCP só na k360-dev. Nunca em staging ou produção.
  */
 
 import { readFileSync, existsSync } from 'node:fs';
@@ -29,7 +29,7 @@ try {
     process.exit(1);
 }
 
-const FORBIDDEN = ['staging-org', 'prod-org', 'production', 'prd'];
+const FORBIDDEN = ['k360-homol', 'k360-prod', 'production', 'prd'];
 let found = [];
 
 for (const [name, server] of Object.entries(config.mcpServers ?? {})) {
@@ -45,9 +45,9 @@ if (found.length) {
     for (const f of found) {
         console.error(`   server "${f.server}" → SF_TARGET_ORG=${f.target}`);
     }
-    console.error('\nRegra do projeto: MCP só pode conectar em dev-org.');
-    console.error('Edite .claude/mcp.json e troque para "dev-org".');
+    console.error('\nRegra do projeto: MCP só pode conectar em k360-dev.');
+    console.error('Edite .claude/mcp.json e troque para "k360-dev".');
     process.exit(1);
 }
 
-console.log('OK — MCP aponta apenas para dev-org.');
+console.log('OK — MCP aponta apenas para k360-dev.');

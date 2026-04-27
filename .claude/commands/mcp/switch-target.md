@@ -7,17 +7,17 @@ allowed-tools: Bash, Read, Edit
 
 Reescreve `.claude/mcp.json` apontando o MCP server `salesforce-dev` para
 um novo alias. Roda `scripts/check-mcp-target.mjs` antes de salvar — se o
-alias estiver na lista proibida (`staging-org`, `prod-org`, `production`,
+alias estiver na lista proibida (`k360-homol`, `k360-prod`, `production`,
 `prd`), aborta sem alterar nada.
 
-Use quando precisar trocar entre `dev-org`, scratch orgs ou sandboxes de QA
+Use quando precisar trocar entre `k360-dev`, scratch orgs ou sandboxes de QA
 sem editar o JSON manualmente.
 
 ---
 
 ## Argumento
 
-`$ARGUMENTS` — alias da org alvo (ex: `dev-org`, `qa-sandbox`, `scratch-feat-x`).
+`$ARGUMENTS` — alias da org alvo (ex: `k360-dev`, `qa-sandbox`, `scratch-feat-x`).
 
 Se vazio, lista orgs autenticadas via `sf org list` e pergunta qual usar.
 
@@ -31,7 +31,7 @@ node scripts/mcp-switch-target.mjs --check "$ARGUMENTS"
 
 Se falhar (alias proibido), exibir mensagem:
 > ❌ Alias "$ARGUMENTS" está na lista proibida. MCP nunca pode apontar
-> para staging-org/prod-org/production/prd. Operação cancelada.
+> para k360-homol/k360-prod/production/prd. Operação cancelada.
 
 ### 2. Confirmar org está autenticada
 
@@ -59,7 +59,7 @@ o `SF_TARGET_ORG` do server `salesforce-dev`.
 node scripts/check-mcp-target.mjs
 ```
 
-Saída esperada: `OK — MCP aponta apenas para dev-org.`
+Saída esperada: `OK — MCP aponta apenas para k360-dev.`
 (O check valida lista proibida — qualquer alias não-proibido passa.)
 
 ### 5. Avisar usuário a reiniciar Claude Code
@@ -75,13 +75,13 @@ Saída esperada: `OK — MCP aponta apenas para dev-org.`
 ```
 > /project:mcp/switch-target qa-sandbox
 > /project:mcp/switch-target scratch-contrato-feat
-> /project:mcp/switch-target dev-org
+> /project:mcp/switch-target k360-dev
 ```
 
 Tentativa proibida (será bloqueada):
 ```
-> /project:mcp/switch-target prod-org
-> /project:mcp/switch-target staging-org
+> /project:mcp/switch-target k360-prod
+> /project:mcp/switch-target k360-homol
 ```
 
 ## Reverter

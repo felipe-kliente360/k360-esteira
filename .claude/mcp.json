@@ -4,7 +4,7 @@
       "command": "sf",
       "args": ["mcp", "start"],
       "env": {
-        "SF_TARGET_ORG": "dev-org"
+        "SF_TARGET_ORG": "k360-dev"
       }
     }
   }

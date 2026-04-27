@@ -1,10 +1,10 @@
 ---
-description: Validate (check-only) em prod-org sem deploy. Pré-flight do PR staging→main
+description: Validate (check-only) em k360-prod sem deploy. Pré-flight do PR staging→main
 allowed-tools: Bash
 ---
 # Deploy Validate-Prod — Pré-Flight para Produção
 
-Roda `sf project deploy validate` (check-only) na `prod-org` antes de
+Roda `sf project deploy validate` (check-only) na `k360-prod` antes de
 abrir o PR `staging → main`. Não altera nada em prod, mas garante que
 o deploy real vai passar.
 
@@ -32,19 +32,19 @@ Uso: `/project:deploy/validate-prod`
    ```
 
 3. **Confirma com o usuário**:
-   "Validate em prod-org não modifica nada, mas roda RunLocalTests
+   "Validate em k360-prod não modifica nada, mas roda RunLocalTests
    na produção e pode levar >30min em orgs grandes. Continuar? (s/N)"
 
-4. **Autentica em prod-org se necessário**:
+4. **Autentica em k360-prod se necessário**:
    ```bash
-   sf org list | grep prod-org || sf org login web --alias prod-org
+   sf org list | grep k360-prod || sf org login web --alias k360-prod
    ```
 
 5. **Roda validate**:
    ```bash
    sf project deploy validate \
      --source-dir force-app \
-     --target-org prod-org \
+     --target-org k360-prod \
      --test-level RunLocalTests \
      --verbose \
      --json > /tmp/validate-prod.json

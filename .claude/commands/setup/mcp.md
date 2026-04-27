@@ -29,13 +29,13 @@ sf update
 npm install -g @salesforce/mcp
 ```
 
-3. Verifica se a dev-org está autenticada:
+3. Verifica se a k360-dev está autenticada:
 ```bash
 sf org list
 ```
 Se não estiver, autentica:
 ```bash
-sf org login web --alias dev-org
+sf org login web --alias k360-dev
 ```
 
 4. Cria a pasta de configuração do Claude se não existir:
@@ -51,7 +51,7 @@ mkdir -p .claude
       "command": "sf",
       "args": ["mcp", "start"],
       "env": {
-        "SF_TARGET_ORG": "dev-org"
+        "SF_TARGET_ORG": "k360-dev"
       }
     }
   }
@@ -83,27 +83,27 @@ Deve mostrar: `salesforce-dev` conectado.
 
 9. Faz um teste prático consultando a org:
 ```
-> "Liste os objetos custom disponíveis na dev-org"
+> "Liste os objetos custom disponíveis na k360-dev"
 > "Mostre os campos do objeto Contrato__c"
 > "Execute uma query SOQL: SELECT Id, Name FROM Account LIMIT 5"
 ```
 
 10. Se o MCP estiver funcionando corretamente, exibe resumo:
    - ✅ MCP Server: salesforce-dev conectado
-   - ✅ Org: dev-org
+   - ✅ Org: k360-dev
    - ✅ Claude Code com acesso direto à org
-   - Lembra que staging-org e prod-org nunca devem ser usadas via MCP
+   - Lembra que k360-homol e k360-prod nunca devem ser usadas via MCP
 
 11. Se houver erro de conexão, verifica:
 ```bash
 # Re-autentica a org
-sf org login web --alias dev-org
+sf org login web --alias k360-dev
 
 # Verifica saúde da org
-sf org display --target-org dev-org
+sf org display --target-org k360-dev
 
 # Testa o MCP manualmente
-sf mcp start --target-org dev-org
+sf mcp start --target-org k360-dev
 ```
 
 12. Atualiza o CLAUDE.md confirmando que o MCP está ativo e qual org está configurada.

@@ -7,9 +7,9 @@ body:
     attributes:
       label: Ambiente
       options:
-        - prod-org
-        - staging-org
-        - dev-org
+        - k360-prod
+        - k360-homol
+        - k360-dev
         - local (sandbox)
     validations:
       required: true

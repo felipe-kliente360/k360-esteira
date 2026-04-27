@@ -19,7 +19,7 @@ Pergunta o que quer consultar e executa via MCP:
 
 ### Ver todos os objetos custom da org:
 ```
-Liste todos os objetos custom disponíveis na dev-org
+Liste todos os objetos custom disponíveis na k360-dev
 com suas descrições e relacionamentos principais
 ```
 
@@ -44,7 +44,7 @@ como ele está configurado na org
 ### Verificar cobertura de testes:
 ```
 Mostre a cobertura de testes atual de todas
-as Apex Classes na dev-org
+as Apex Classes na k360-dev
 ```
 
 ### Verificar limites da org:

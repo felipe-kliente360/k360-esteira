@@ -16,11 +16,11 @@ seja deixado para trás.
 
 1. Verifica se a org de produção está autenticada:
 ```bash
-sf org display --target-org prod-org
+sf org display --target-org k360-prod
 ```
 Se não estiver, autentica:
 ```bash
-sf org login web --alias prod-org
+sf org login web --alias k360-prod
 ```
 
 2. Pergunta o tipo de retrieve:
@@ -35,7 +35,7 @@ sf org login web --alias prod-org
 3. Gera o `package.xml` inspecionando a org real — captura TUDO:
 ```bash
 sf project generate manifest \
-  --from-org prod-org \
+  --from-org k360-prod \
   --output-dir manifest \
   --name package
 ```
@@ -76,7 +76,7 @@ que não devem ser versionados), remove do package.xml antes de continuar.
 ```bash
 sf project retrieve start \
   --manifest manifest/package.xml \
-  --target-org prod-org \
+  --target-org k360-prod \
   --output-dir force-app
 ```
 
@@ -88,7 +88,7 @@ sf project retrieve start \
 ```bash
 sf project retrieve start \
   --metadata ApexClass,ApexTrigger,LightningComponentBundle,CustomObject,Flow,PermissionSet,CustomLabel,StaticResource \
-  --target-org prod-org \
+  --target-org k360-prod \
   --output-dir force-app
 ```
 
@@ -100,7 +100,7 @@ sf project retrieve start \
 ```bash
 sf project retrieve start \
   --source-dir force-app \
-  --target-org prod-org
+  --target-org k360-prod
 ```
 
 ---
@@ -173,14 +173,14 @@ git push origin main
 ```bash
 sf project deploy validate \
   --manifest manifest/package.xml \
-  --target-org staging-org \
+  --target-org k360-homol \
   --test-level RunLocalTests
 ```
 Se a validação passar:
 ```bash
 sf project deploy start \
   --manifest manifest/package.xml \
-  --target-org staging-org \
+  --target-org k360-homol \
   --test-level RunLocalTests
 ```
 

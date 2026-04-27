@@ -24,10 +24,10 @@ Manager View (Cmd+E/Ctrl+E) gerencia ate 3 agentes em paralelo.
 - Editar Apex/LWC/XML em `force-app/**`
 - Rodar `sf` CLI (queries, deploy validate, retrieve)
 - Operacoes Git (commit, push em branches feature/fix/hotfix/*)
-- Consultar `dev-org` via MCP
+- Consultar `k360-dev` via MCP
 
 **NAO PODEM:**
-- Deploy direto em `prod-org` ou `staging-org`
+- Deploy direto em `k360-prod` ou `k360-homol`
 - Commit direto em `main`, `staging`, `develop` (so via PR)
 - DML via MCP sem confirmacao explicita
 - Modificar `.github/workflows/**` ou `.claude/settings.json` sem aprovacao
