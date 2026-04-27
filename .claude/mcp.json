@@ -1,8 +1,8 @@
 {
   "mcpServers": {
     "salesforce-dev": {
-      "command": "sf",
-      "args": ["mcp", "start"],
+      "command": "sf-mcp-server",
+      "args": ["-o", "k360-dev"],
       "env": {
         "SF_TARGET_ORG": "k360-dev"
       }

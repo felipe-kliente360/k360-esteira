@@ -24,9 +24,10 @@ sf --version
 sf update
 ```
 
-2. Instala o pacote do Salesforce MCP:
+2. Instala o pacote do Salesforce MCP (expõe o binário `sf-mcp-server`):
 ```bash
 npm install -g @salesforce/mcp
+which sf-mcp-server
 ```
 
 3. Verifica se a k360-dev está autenticada:
@@ -48,8 +49,8 @@ mkdir -p .claude
 {
   "mcpServers": {
     "salesforce-dev": {
-      "command": "sf",
-      "args": ["mcp", "start"],
+      "command": "sf-mcp-server",
+      "args": ["-o", "k360-dev"],
       "env": {
         "SF_TARGET_ORG": "k360-dev"
       }
@@ -57,6 +58,9 @@ mkdir -p .claude
   }
 }
 ```
+> O binário do `@salesforce/mcp` é `sf-mcp-server` (não `sf mcp`). O alias da org
+> precisa vir como flag `-o`; `SF_TARGET_ORG` é mantido só para o guard de pre-commit
+> (`scripts/check-mcp-target.mjs`) ler.
 
 6. Adiciona `.claude/mcp.json` ao `.forceignore` para não subir para a org:
 ```bash
@@ -103,7 +107,7 @@ sf org login web --alias k360-dev
 sf org display --target-org k360-dev
 
 # Testa o MCP manualmente
-sf mcp start --target-org k360-dev
+sf-mcp-server -o k360-dev
 ```
 
 12. Atualiza o CLAUDE.md confirmando que o MCP está ativo e qual org está configurada.

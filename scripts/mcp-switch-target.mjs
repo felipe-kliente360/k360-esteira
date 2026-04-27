@@ -74,6 +74,16 @@ config.mcpServers['salesforce-dev'].env = {
     SF_TARGET_ORG: alias
 };
 
+// Também atualiza o flag -o do sf-mcp-server (CLI requer; env var não basta).
+const args = config.mcpServers['salesforce-dev'].args ?? [];
+const oIdx = args.indexOf('-o');
+if (oIdx !== -1 && oIdx + 1 < args.length) {
+    args[oIdx + 1] = alias;
+} else {
+    args.push('-o', alias);
+}
+config.mcpServers['salesforce-dev'].args = args;
+
 writeFileSync(MCP, `${JSON.stringify(config, null, 2)}\n`);
 
 console.log(`✅ MCP target trocado para "${alias}".`);
