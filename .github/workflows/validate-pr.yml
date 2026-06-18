@@ -203,7 +203,7 @@ jobs:
 
       - name: Upload coverage artifact
         if: always() && hashFiles('deploy-result.json') != ''
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: deploy-coverage-${{ github.run_id }}
           path: deploy-result.json
